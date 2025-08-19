@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<class module="niagaraDriver" runtimeProfile="rt" qualifiedName="com.tridium.nd.file.BNiagaraFileDescriptor" name="BNiagaraFileDescriptor" packageName="com.tridium.nd.file" public="true" abstract="true">
+<description>
+Base Niagara File Descriptor
+</description>
+<tag name="@author">gjohnson on 12 Aug 2009</tag>
+<tag name="@version">1</tag>
+<tag name="@since">Niagara 3.5</tag>
+<extends>
+<type class="javax.baja.driver.util.BDescriptor"/>
+</extends>
+<implements>
+<type class="com.tridium.fox.sys.BFoxClientConnection$Interest"/>
+</implements>
+<property name="files" flags="">
+<type class="com.tridium.nd.util.BSimpleMap"/>
+<description>
+Slot for the &lt;code&gt;files&lt;/code&gt; property.
+</description>
+<tag name="@see">#getFiles</tag>
+<tag name="@see">#setFiles</tag>
+</property>
+
+<property name="fileOverwritePolicy" flags="">
+<type class="com.tridium.nd.file.BFileOverwritePolicy"/>
+<description>
+Slot for the &lt;code&gt;fileOverwritePolicy&lt;/code&gt; property.&#xa; The File Overwrite Policy
+</description>
+<tag name="@see">#getFileOverwritePolicy</tag>
+<tag name="@see">#setFileOverwritePolicy</tag>
+</property>
+
+</class>
+</bajadoc>

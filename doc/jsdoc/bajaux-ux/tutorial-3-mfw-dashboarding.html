@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width">
+	<title>bajaux Tutorial: Making your Widget Dashboardable</title>
+
+	<!--[if lt IE 9]>
+	<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+	<![endif]-->
+	<link type="text/css" rel="stylesheet" href="styles/sunlight.default.css">
+
+	<link type="text/css" rel="stylesheet" href="styles/site.cerulean.css">
+
+</head>
+
+<body>
+
+<div class="navbar navbar-default navbar-fixed-top navbar-inverse">
+<div class="container">
+	<div class="navbar-header">
+		<a class="navbar-brand" href="index.html">bajaux</a>
+		<button class="navbar-toggle" type="button" data-toggle="collapse" data-target="#topNavigation">
+			<span class="icon-bar"></span>
+			<span class="icon-bar"></span>
+			<span class="icon-bar"></span>
+        </button>
+	</div>
+	<div class="navbar-collapse collapse" id="topNavigation">
+		<ul class="nav navbar-nav">
+			
+			<li class="dropdown">
+				<a href="modules.list.html" class="dropdown-toggle" data-toggle="dropdown">Modules<b class="caret"></b></a>
+				<ul class="dropdown-menu ">
+					<li><a href="module-bajaux_commands_Command.html">bajaux/commands/Command</a></li><li><a href="module-bajaux_commands_CommandGroup.html">bajaux/commands/CommandGroup</a></li><li><a href="module-bajaux_commands_ToggleCommand.html">bajaux/commands/ToggleCommand</a></li><li><a href="module-bajaux_commands_ToggleCommandGroup.html">bajaux/commands/ToggleCommandGroup</a></li><li><a href="module-bajaux_container_wb_Clipboard.html">bajaux/container/wb/Clipboard</a></li><li><a href="module-bajaux_container_wb_StringList.html">bajaux/container/wb/StringList</a></li><li><a href="module-bajaux_dragdrop_dragDropUtils.html">bajaux/dragdrop/dragDropUtils</a></li><li><a href="module-bajaux_dragdrop_Envelope.html">bajaux/dragdrop/Envelope</a></li><li><a href="module-bajaux_dragdrop_NavNodeEnvelope.html">bajaux/dragdrop/NavNodeEnvelope</a></li><li><a href="module-bajaux_dragdrop_StringEnvelope.html">bajaux/dragdrop/StringEnvelope</a></li><li><a href="module-bajaux_events.html">bajaux/events</a></li><li><a href="module-bajaux_icon_iconUtils.html">bajaux/icon/iconUtils</a></li><li><a href="module-bajaux_lifecycle_WidgetManager.html">bajaux/lifecycle/WidgetManager</a></li><li><a href="module-bajaux_mixin_batchLoadMixin.html">bajaux/mixin/batchLoadMixin</a></li><li><a href="module-bajaux_mixin_batchSaveMixin.html">bajaux/mixin/batchSaveMixin</a></li><li><a href="module-bajaux_mixin_responsiveMixIn.html">bajaux/mixin/responsiveMixIn</a></li><li><a href="module-bajaux_mixin_subscriberMixIn.html">bajaux/mixin/subscriberMixIn</a></li><li><a href="module-bajaux_Properties.html">bajaux/Properties</a></li><li><a href="module-bajaux_registry_Registry.html">bajaux/registry/Registry</a></li><li><a href="module-bajaux_registry_RegistryEntry.html">bajaux/registry/RegistryEntry</a></li><li><a href="module-bajaux_spandrel.html">bajaux/spandrel</a></li><li><a href="module-bajaux_spandrel_jsx.html">bajaux/spandrel/jsx</a></li><li><a href="module-bajaux_util_CommandButton.html">bajaux/util/CommandButton</a></li><li><a href="module-bajaux_util_CommandButtonGroup.html">bajaux/util/CommandButtonGroup</a></li><li><a href="module-bajaux_util_SaveCommand.html">bajaux/util/SaveCommand</a></li><li><a href="module-bajaux_Validators.html">bajaux/Validators</a></li><li><a href="module-bajaux_Widget.html">bajaux/Widget</a></li>
+				</ul>
+			</li>
+			
+			<li class="dropdown">
+				<a href="interfaces.list.html" class="dropdown-toggle" data-toggle="dropdown">Interfaces<b class="caret"></b></a>
+				<ul class="dropdown-menu ">
+					<li><a href="module-bajaux_commands_Command-Undoable.html">bajaux/commands/Command~Undoable</a></li>
+				</ul>
+			</li>
+			
+			<li class="dropdown">
+				<a href="tutorials.list.html" class="dropdown-toggle" data-toggle="dropdown">Tutorials<b class="caret"></b></a>
+				<ul class="dropdown-menu ">
+					<li><a href="tutorial-1-mfw-gettingStarted.html">Getting Started - MyFirstWidget</a></li><li><a href="tutorial-2-mfw-modifying.html">Saving Modifications to Station</a></li><li><a href="tutorial-3-mfw-dashboarding.html">Making your Widget Dashboardable</a></li><li><a href="tutorial-spandrel.html">Building Composite Widgets With spandrel</a></li>
+				</ul>
+			</li>
+			
+		</ul>
+        
+            <div class="col-sm-3 col-md-3">
+                <form class="navbar-form" role="search">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search" name="q" id="search-input">
+                        <div class="input-group-btn">
+                            <button class="btn btn-default" id="search-submit"><i class="glyphicon glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        
+	</div>
+
+</div>
+</div>
+
+
+<div class="container" id="toc-content">
+<div class="row">
+
+	
+	<div class="col-md-12">
+	
+		<div id="main">
+			<section class="tutorial-section">
+
+<header>
+    
+
+    <h2>Making your Widget Dashboardable</h2>
+</header>
+
+<article>
+    <p>This tutorial follows from <a href="tutorial-2-mfw-modifying.html">Saving Modifications to<br>
+Station</a>.</p>
+<p>We're going to modify <code>MyFirstWidget</code> to make it<br>
+<a href="module://docDeveloper/doc/dashboard.html">dashboardable</a>.</p>
+<h2>Outline</h2>
+<pre class="prettyprint source"><code>+- myFirstModule
+   +- myFirstModule-ux
+      +- src
+      |  +- com
+      |  |  +- companyname
+      |  |     +- myFirstModule
+      |  |        +- ux
+      |  |           +- BMyFirstWidget.java
+      |  +- rc
+      |     +- templates
+      |     |  +- MyFirstWidget.hbs ----------------------------------*MODIFIED*
+      |     +- myFirstModule.css
+      |     +- MyFirstWidget.js --------------------------------------*MODIFIED*
+      +- module.lexicon ----------------------------------------------*MODIFIED*
+      +- module-include.xml
+      +- myFirstModule-ux.gradle
+</code></pre>
+<h2>Drag and Drop</h2>
+<p>One of the most useful features of dashboards is to allow users to drag<br>
+components from the Nav tree and drop them onto a <code>Widget</code>, instantly loading<br>
+the new component so the user can interact with it without navigating away from<br>
+that page. On top of that, users can save the dashboard so that they always see<br>
+their preferred component in that View.</p>
+<p>The added lines of code related to this functionality have been marked as <code>*DRAG &amp; DROP*</code> in the modified <code>MyFirstWidget.js</code> file.</p>
+<h2>Dashboard-only Features</h2>
+<p>Sometimes a user may want to show a feature of their <code>Widget</code> only when it is<br>
+contained within a dashboard. We've added a private note box at the bottom of<br>
+the <code>Widget</code> to demonstrate this.</p>
+<p>The added lines of code related to this functionality have been marked as<br>
+<code>*DASHBOARD-ONLY NOTE*</code> in the modified <code>MyFirstWidget.js</code> file.</p>
+<h2>MyFirstWidget.js - modified</h2>
+<pre class="prettyprint source lang-javascript"><code>/**
+ * A module defining `MyFirstWidget`.
+ *
+ * @module nmodule/myFirstModule/rc/MyFirstWidget
+ */
+define(['baja!',
+        'bajaux/dragdrop/dragDropUtils', //----------------------- *DRAG & DROP*
+        'bajaux/mixin/subscriberMixIn',
+        'bajaux/util/SaveCommand',
+        'bajaux/Widget',
+        'css!nmodule/myFirstModule/rc/myFirstModule',
+        'hbs!nmodule/myFirstModule/rc/templates/MyFirstWidget',
+        'jquery',
+        'lex!myFirstModule',
+        'Promise'], function (
+        baja,
+        dragDropUtils,
+        subscriberMixIn,
+        SaveCommand,
+        Widget,
+        css,
+        template,
+        $,
+        lexs,
+        Promise) {
+
+  'use strict';
+
+  var myFirstModuleLex = lexs[0],
+      overrideOrdPropName = 'overrideOrd', //--------------------- *DRAG & DROP*
+      privateNoteTextPropName = 'privateNote'; //--------- *DASHBOARD-ONLY NOTE*
+
+  function getAmpDom(dom) {
+    return dom.find('.my-first-widget-amplitude');
+  }
+
+  function getEnabledDom(dom) {
+    return dom.find('.my-first-widget-enabled');
+  }
+
+  function getValueDom(dom) {
+    return dom.find('.my-first-widget-value');
+  }
+
+  function getNoteDom(dom) { //--------------------------- *DASHBOARD-ONLY NOTE*
+    return dom.find('.my-first-widget-note');
+  }
+
+  function getNoteTextDom(dom) { //----------------------- *DASHBOARD-ONLY NOTE*
+    return dom.find('.my-first-widget-noteText');
+  }
+
+  /**
+   * An editor for working with `kitControl:Ramp` instances.
+   *
+   * This editor allows a user to drag and drop a new Ramp component onto it to
+   * be viewed or modified instantly. This `Widget` is also dashboardable, which
+   * allows a user to save the dropped override Ramp as the default one loaded.
+   * Dashboarding also provides a private note text box, which only that user
+   * can see and modify.
+   *
+   * @class
+   * @extends module:bajaux/Widget
+   * @alias module:nmodule/myFirstModule/rc/MyFirstWidget
+   */
+  var MyFirstWidget = function () {
+    var widget = this;
+
+    Widget.apply(widget, arguments);
+
+    // When the dashboard is saved, this property information will be saved away
+    // to the user's station, and is accessible by that user alone. Also note
+    // that this property is not attached to the `Widget's` value, but the
+    // `Widget` itself!
+
+    // This is where we will save the override ORD.
+    widget.properties().add({ //---------------------------------- *DRAG & DROP*
+      name: overrideOrdPropName,
+      value: '',
+      dashboard: true,
+
+      // Use hidden and readonly to hide this property from the user in an
+      // editor.
+      hidden: true,
+      readonly: true
+    });
+
+    // This is where we will save the contents of the private note unique to
+    // each user.
+    widget.properties().add({ //-------------------------- *DASHBOARD-ONLY NOTE*
+      name: privateNoteTextPropName,
+      value: '',
+      dashboard: true,
+      hidden: true,
+      readonly: true
+    });
+
+    // This is a special optional property that can be added to see if a
+    // `Widget` is currently running on a dashboard. You do not need it to make
+    // your `Widget` dashboardable. This is how we will decide whether or not to
+    // show the private note textbox.
+    widget.properties().add({ //-------------------------- *DASHBOARD-ONLY NOTE*
+      name: 'dashboard',
+      value: false,
+      hidden: true,
+      readonly: true,
+      transient: true
+    });
+
+    subscriberMixIn(widget);
+    widget.getCommandGroup().add(new SaveCommand());
+  };
+  MyFirstWidget.prototype = Object.create(Widget.prototype);
+  MyFirstWidget.prototype.constructor = MyFirstWidget;
+
+  //////////////////////////////////////////////////////////////////////////////
+  // Override ORD
+  //////////////////////////////////////////////////////////////////////////////
+
+  /**
+   * Called when a new data value is dragged and dropped onto the `Widget`.
+   * Resolves a promise once the drag and drop operation has completed.
+   *
+   * @param  widget - The `Widget` instance to update with the new value.
+   * @param  dataTransfer - The data.
+   * @returns {Promise}
+   */
+  function updateFromDrop(widget, dataTransfer) { //-------------- *DRAG & DROP*
+    return dragDropUtils.fromClipboard(dataTransfer)
+      .then(function (envelope) {
+        if (envelope.getMimeType() === 'niagara/navnodes') {
+          return envelope.toJson()
+            .then(function (json) {
+
+              // Although multiple items could have been dragged and dropped
+              // on, we're just going to use the first item in the list.
+              var obj = json && json[0],
+                  ord = obj && obj.ord;
+
+              if (ord) {
+                if (obj.typeSpec === 'kitControl:Ramp') {
+                  return setOverrideOrd(widget, ord);
+                }
+                else {
+                  return Promise.reject(
+                    new Error('Override component must be a `kitControl:Ramp`.')
+                  );
+                }
+              }
+            });
+        }
+      });
+  }
+
+  /**
+   * Sets up a new override ORD and unsubscribes the old one.
+   *
+   * @param widget - The `Widget` instance.
+   * @param newOverrideOrd - The new override ORD.
+   * @returns {Promise}
+   */
+  function setOverrideOrd(widget, newOverrideOrd){ //------------- *DRAG & DROP*
+
+    // Record any old ORD value so we can unsubscribe it.
+    var oldOverrideOrd = widget.properties().getValue(overrideOrdPropName);
+
+    // There is no need to manually mark the `Widget` as modified here. When the
+    // widget is in a dashboard, a change to widget.properties() automatically
+    // does this.
+    widget.properties().setValue(overrideOrdPropName, newOverrideOrd);
+
+    return Promise.all([
+      resolveOverrideOrd(widget),
+      oldOverrideOrd && baja.Ord.make(oldOverrideOrd).get()
+        .then(function (comp) {
+          if (comp) {
+            return widget.getSubscriber().unsubscribe(comp);
+          }
+        })
+    ]);
+  }
+
+  /**
+   * Resolves any override ORD.
+   *
+   * @param widget - The `Widget` instance.
+   * @returns {Promise}
+   */
+  function resolveOverrideOrd(widget) { //------------------------ *DRAG & DROP*
+    var ord = widget.properties().getValue(overrideOrdPropName);
+
+    if (ord) {
+      return baja.Ord.make(ord).get({ subscriber: widget.getSubscriber() })
+        .then(function(value) {
+          widget.$overrideVal = value;
+          updateDom(widget, value);
+        });
+    }
+    else {
+      delete widget.$overrideVal;
+    }
+  }
+
+  /**
+   * Updates the DOM to the values of the passed `kitControl:Ramp`.
+   *
+   * @param widget - The `Widget` instance.
+   * @param ramp - The `Ramp` to update DOM values with.
+   */
+  function updateDom(widget, ramp) {
+    var dom = widget.jq(),
+        valueDom = getValueDom(dom),
+        ampDom = getAmpDom(dom),
+        enabledDom = getEnabledDom(dom);
+
+    valueDom.val(ramp.getOutDisplay());
+    if (!widget.isModified()) {
+      if (!ampDom.is(':focus')) {
+        ampDom.val(ramp.getAmplitudeDisplay());
+      }
+      enabledDom.prop('checked', ramp.getEnabled());
+    }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////
+  // Widget
+  //////////////////////////////////////////////////////////////////////////////
+
+  /**
+   * Initialize the `MyFirstWidget`.
+   *
+   * @param {JQuery} dom - The DOM element into which to load this `Widget`
+   */
+  MyFirstWidget.prototype.doInitialize = function (dom) {
+    var widget = this;
+
+    dom.html(template({
+      value: myFirstModuleLex.get({
+        key: 'MyFirstWidget.value',
+        def: 'Value'
+      }),
+      changeValues: myFirstModuleLex.get({
+        key: 'MyFirstWidget.changeValues',
+        def: 'Changing these inputs modifies the Widget, not the ' +
+        'component. You must Save to push the changes to the station.'
+      }),
+      amplitude: myFirstModuleLex.get({
+        key: 'MyFirstWidget.amplitude',
+        def: 'Amplitude'
+      }),
+      enabled: myFirstModuleLex.get({
+        key: 'MyFirstWidget.enabled',
+        def: 'Enabled'
+      }),
+      loading: myFirstModuleLex.get({
+        key: 'MyFirstWidget.loading',
+        def: 'Loading...'
+      }),
+      note: myFirstModuleLex.get({ //--------------------- *DASHBOARD-ONLY NOTE*
+        key: 'MyFirstWidget.note',
+        def: 'Private note:'
+      }),
+      placeholder: myFirstModuleLex.get({ //-------------- *DASHBOARD-ONLY NOTE*
+        key: 'MyFirstWidget.placeholder',
+        def: &quot;Thanks to the dashboard, no other users will see &quot; +
+             &quot;this text when looking at this View.&quot;
+      })
+    }));
+
+    dom.on('input', '.my-first-widget-amplitude', function () {
+      widget.setModified(true);
+    });
+    dom.on('change', '.my-first-widget-enabled', function () {
+      widget.setModified(true);
+    });
+
+    // Copy private note text to `Widget` when modified. - *DASHBOARD-ONLY NOTE*
+    dom.on('input', '.my-first-widget-noteText', function () {
+      widget.properties()
+        .setValue(privateNoteTextPropName, getNoteTextDom(dom).val());
+    });
+
+    // Hide private note if widget is not dashboarded. --- *DASHBOARD-ONLY NOTE*
+    getNoteDom(dom).toggle(widget.properties().getValue('dashboard'));
+
+    // Set up drag and drop. --------------------------------- *DRAG & DROP ORD*
+    dom.on('dragover', function(e) {
+      e.preventDefault();
+    });
+    dom.on('drop', function(e) {
+      updateFromDrop(widget, e.originalEvent.dataTransfer);
+      e.preventDefault();
+      e.stopPropagation();
+    });
+
+    // Set up the override ORD if it exists. ----------------- *DRAG & DROP ORD*
+    resolveOverrideOrd(widget);
+  };
+
+  /**
+   * Load a `kitControl:Ramp`.
+   *
+   * @param {baja.Component} ramp - an instance of `kitControl:Ramp`
+   */
+  MyFirstWidget.prototype.doLoad = function (ramp) {
+    var widget = this,
+        dom = widget.jq();
+
+    function update() {
+      // Use override value if available. -------------------- *DRAG & DROP ORD*
+      var rampToUpdate = widget.$overrideVal || ramp;
+      updateDom(widget, rampToUpdate);
+    }
+    
+    widget.getSubscriber().attach('changed', update);
+    update();
+
+    // Load private note text from `Widget` properties. -- *DASHBOARD-ONLY NOTE*
+    getNoteTextDom(dom).text(
+      widget.properties().getValue(privateNoteTextPropName)
+    );
+  };
+
+  /**
+   * Read a new object with the current state of `enabled` and `amplitude`
+   * being extracted from the dom.
+   *
+   * @returns {Object}
+   */
+  MyFirstWidget.prototype.doRead = function () {
+    var dom = this.jq();
+
+    return {
+      enabled: getEnabledDom(dom).is(':checked'),
+      amplitude: parseFloat(getAmpDom(dom).val())
+    };
+  };
+
+  /**
+   * Save the user-entered changes to the loaded `kitControl:Ramp`.
+   *
+   * @returns {Promise}
+   */
+  MyFirstWidget.prototype.doSave = function (readValue) {
+    var widget = this,
+        dom = widget.jq(),
+
+        // Use override value if available. ------------------ *DRAG & DROP ORD*
+        ramp = widget.$overrideVal || widget.value(),
+
+        batch = new baja.comm.Batch(),
+        promises = [
+          ramp.set({
+            slot: 'enabled',
+            value: readValue.enabled,
+            batch: batch
+          }),
+          ramp.set({
+            slot: 'amplitude',
+            value: readValue.amplitude,
+            batch: batch
+          })
+        ];
+
+    batch.commit();
+    return Promise.all(promises);
+  };
+
+  return MyFirstWidget;
+});
+</code></pre>
+<h2>MyFirstWidget.hbs - modified</h2>
+<pre class="prettyprint source lang-html"><code>&#60;div class='my-first-widget'&#62;
+  &#60;div&#62;
+    &#60;label&#62;{{value}}: &#60;label&#62;
+    &#60;input class='my-first-widget-value' type='text' value='{{loading}}' readonly='readonly'/&#62;
+  &#60;/div&#62;
+  &#60;div&#62;
+    {{changeValues}}
+  &#60;/div&#62;
+  &#60;div&#62;
+    &#60;label&#62;{{amplitude}}: &#60;label&#62;
+    &#60;input class='my-first-widget-amplitude' type='text' value='{{loading}}' /&#62;
+  &#60;/div&#62;
+  &#60;div&#62;
+    &#60;label&#62;{{enabled}}: &#60;label&#62;
+    &#60;input class='my-first-widget-enabled' type='checkbox' value='Enabled' /&#62;
+  &#60;/div&#62;
+  &#60;div class='my-first-widget-note' &#62;
+    &#60;div&#62;
+      {{note}}
+    &#60;/div&#62;
+    &#60;div&#62;
+      &#60;textarea class='my-first-widget-noteText' rows='4' cols='50' placeholder='{{placeholder}}' /&#62;
+    &#60;/div&#62;
+  &#60;/div&#62;
+&#60;/div&#62;
+</code></pre>
+<h2>module.lexicon - modified</h2>
+<pre class="prettyprint source"><code>#
+# Lexicon for the my first module ux.
+#
+
+MyFirstWidget.value=Value
+MyFirstWidget.changeValues=Changing these inputs modifies the widget, not the component. You must Save to push the changes to the station.
+MyFirstWidget.amplitude=Amplitude
+MyFirstWidget.enabled=Enabled
+MyFirstWidget.loading=Loading...
+MyFirstWidget.note=Private note:
+MyFirstWidget.placeholder=Thanks to the dashboard, no other users will see this text when looking at this View.
+</code></pre>
+<h2>Next</h2>
+<p>There's a <em>lot</em> more to learn about. To explore, we're going to switch from<br>
+creating a Niagara Module that embeds our JavaScript <code>Widget</code> to using some<br>
+JavaScript Playground Components. These are not something we would distribute to<br>
+customers for production, but offer another way to experiment with bajaux.</p>
+<p>In the playground examples, you can learn about...</p>
+<ul>
+<li>Using Commands.</li>
+<li>Using Properties.</li>
+<li>DOM event handling.</li>
+<li>Hyperlinking.</li>
+</ul>
+<ol>
+<li>Ensure you have the BoxService from the box palette added to your Station's<br>
+Service Container.</li>
+<li>Open the <code>docDeveloper</code> palette and add the <code>BajauxExamples</code> folder to the<br>
+root of your Station.</li>
+<li>Make sure you're logged on as user with admin read, write and invoke<br>
+privileges.</li>
+<li>Using Workbench or a browser, click on the first exercise to get started.</li>
+</ol>
+</article>
+
+</section>
+
+		</div>
+	</div>
+
+	<div class="clearfix"></div>
+
+	
+
+</div>
+</div>
+
+
+    <div class="modal fade" id="searchResults">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">Search results</h4>
+          </div>
+          <div class="modal-body"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          </div>
+        </div><!-- /.modal-content -->
+      </div><!-- /.modal-dialog -->
+    </div>
+
+
+<footer>
+
+
+	<span class="copyright">
+	bajaux Copyright © 2023 Tridium. DocStrap Copyright © 2012-2013 the contributors to the JSDoc3 and DocStrap projects.
+	</span>
+
+<span class="jsdoc-message">
+	Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.6.6</a>
+	
+		on 2023-03-08T15:29:35+00:00
+	
+	using the <a href="https://github.com/docstrap/docstrap">DocStrap template</a>.
+</span>
+</footer>
+
+<script src="scripts/docstrap.lib.js"></script>
+<script src="scripts/toc.js"></script>
+
+    <script type="text/javascript" src="scripts/fulltext-search-ui.js"></script>
+
+
+<script>
+$( function () {
+	$( "[id*='$']" ).each( function () {
+		var $this = $( this );
+
+		$this.attr( "id", $this.attr( "id" ).replace( "$", "__" ) );
+	} );
+
+	$( ".tutorial-section pre, .readme-section pre, pre.prettyprint.source" ).each( function () {
+		var $this = $( this );
+
+		var example = $this.find( "code" );
+		exampleText = example.html();
+		var lang = /{@lang (.*?)}/.exec( exampleText );
+		if ( lang && lang[1] ) {
+			exampleText = exampleText.replace( lang[0], "" );
+			example.html( exampleText );
+			lang = lang[1];
+		} else {
+			var langClassMatch = example.parent()[0].className.match(/lang\-(\S+)/);
+			lang = langClassMatch ? langClassMatch[1] : "javascript";
+		}
+
+		if ( lang ) {
+
+			$this
+			.addClass( "sunlight-highlight-" + lang )
+			.addClass( "linenums" )
+			.html( example.html() );
+
+		}
+	} );
+
+	Sunlight.highlightAll( {
+		lineNumbers : true,
+		showMenu : true,
+		enableDoclinks : true
+	} );
+
+	$.catchAnchorLinks( {
+        navbarOffset: 10
+	} );
+	$( "#toc" ).toc( {
+		anchorName  : function ( i, heading, prefix ) {
+			return $( heading ).attr( "id" ) || ( prefix + i );
+		},
+		selectors   : "#toc-content h1,#toc-content h2,#toc-content h3,#toc-content h4",
+		showAndHide : false,
+		smoothScrolling: true
+	} );
+
+	$( "#main span[id^='toc']" ).addClass( "toc-shim" );
+	$( '.dropdown-toggle' ).dropdown();
+
+    $( "table" ).each( function () {
+      var $this = $( this );
+      $this.addClass('table');
+    } );
+
+} );
+</script>
+
+
+
+<!--Navigation and Symbol Display-->
+
+
+<!--Google Analytics-->
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            SearcherDisplay.init();
+        });
+    </script>
+
+
+</body>
+</html>

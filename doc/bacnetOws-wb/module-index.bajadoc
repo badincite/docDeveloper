@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<module name="bacnetOws" runtimeProfile="wb" bajaVersion="0" vendor="com.tridium.niagara.modules" vendorVersion="4.12.2.16">
+<description>Niagara BACnet OWS Driver</description>
+<package name="com.tridium.bacnetOws.ui.device"/>
+<class packageName="com.tridium.bacnetOws.ui.device" name="BBacnetOwsDeviceManager"><description>BBacnetOwsDeviceManager is the specialization of BBacnetOwsDeviceManager to&#xa; handle Workstation-specific behavior.</description></class>
+</module>
+</bajadoc>

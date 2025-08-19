@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<module name="webChart" runtimeProfile="rt" bajaVersion="0" vendor="com.tridium.niagara.modules" vendorVersion="4.12.2.16">
+<description>HTML 5 based Web Charts</description>
+<package name="javax.baja.webChart"/>
+<class packageName="javax.baja.webChart" name="BIChartFactory" category="interface"><description>This is an interface used to register a BaseChartFactory.js subclass to create additional series for a webChart.</description></class>
+</module>
+</bajadoc>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<module name="bajaScript" runtimeProfile="ux" bajaVersion="0" vendor="com.tridium.niagara.modules" vendorVersion="4.12.2.16">
+<description>Building Automation JavaScript Library</description>
+<package name="javax.baja.bajascript"/>
+<class packageName="javax.baja.bajascript" name="BBajaScriptTypeExt"><description>&lt;p&gt;A BajaScript Type Extension is used to extend BajaScript&#x27;s own Type&#xa; system.</description></class>
+<class packageName="javax.baja.bajascript" name="BIBajaScriptTypeExt" category="interface"><description>A BajaScript Type Extension is used to extend BajaScript&#x27;s own Type system.</description></class>
+</module>
+</bajadoc>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<package module="alarm" runtimeProfile="rt" name="com.tridium.alarm.ack">
+<description/>
+<class packageName="com.tridium.alarm.ack" name="BAlarmAcknowledger"><description>Abstract class for a component that acknowledges alarms.</description></class>
+</package>
+</bajadoc>

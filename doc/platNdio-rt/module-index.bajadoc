@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<module name="platNdio" runtimeProfile="rt" bajaVersion="0" vendor="com.tridium.niagara.modules" vendorVersion="4.12.2.16">
+<description>Niagara Ndio Platform Service</description>
+<package name="com.tridium.platNdio"/>
+<class packageName="com.tridium.platNdio" name="BNdioPlatformService"><description>BNdioPlatformService provides support for Niagara direct I/O (NDIO)</description></class>
+<class packageName="com.tridium.platNdio" name="BNdioPlatformServiceQnx"><description>BNdioPlatformServiceQnx provides support for Niagara direct I/O (NDIO)</description></class>
+</module>
+</bajadoc>

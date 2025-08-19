@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<class module="rdbSqlServer" runtimeProfile="rt" qualifiedName="com.tridium.rdb.sqlserver.BConnectionPool" name="BConnectionPool" packageName="com.tridium.rdb.sqlserver" public="true">
+<description>
+Connection Pool using DBCP.  Adapted from portal version.
+</description>
+<tag name="@author">Blake M Puhak</tag>
+<tag name="@creation">10 Aug 07</tag>
+<tag name="@version">$Revision: 5$ $Date: 1/11/11 2:09:29 PM EST$</tag>
+<tag name="@since">Niagara 3.0</tag>
+<extends>
+<type class="com.tridium.rdb.BAbstractConnectionPool"/>
+</extends>
+</class>
+</bajadoc>

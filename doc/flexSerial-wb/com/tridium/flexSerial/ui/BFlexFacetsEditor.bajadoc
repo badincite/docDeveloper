@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<class module="flexSerial" runtimeProfile="wb" qualifiedName="com.tridium.flexSerial.ui.BFlexFacetsEditor" name="BFlexFacetsEditor" packageName="com.tridium.flexSerial.ui" public="true">
+<description>
+BFlexFacetsEditor allows viewing and editing of BFacets.
+</description>
+<tag name="@author">Andy Frank</tag>
+<tag name="@creation">29 Jul 03</tag>
+<tag name="@version">$Revision$ $Date: 1/26/2006 4:18:06 PM$</tag>
+<tag name="@since">Baja 1.0</tag>
+<extends>
+<type class="javax.baja.ui.BDialog"/>
+</extends>
+</class>
+</bajadoc>

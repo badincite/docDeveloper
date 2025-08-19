@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width">
+	<title>bajaux Tutorial: Saving Modifications to Station</title>
+
+	<!--[if lt IE 9]>
+	<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+	<![endif]-->
+	<link type="text/css" rel="stylesheet" href="styles/sunlight.default.css">
+
+	<link type="text/css" rel="stylesheet" href="styles/site.cerulean.css">
+
+</head>
+
+<body>
+
+<div class="navbar navbar-default navbar-fixed-top navbar-inverse">
+<div class="container">
+	<div class="navbar-header">
+		<a class="navbar-brand" href="index.html">bajaux</a>
+		<button class="navbar-toggle" type="button" data-toggle="collapse" data-target="#topNavigation">
+			<span class="icon-bar"></span>
+			<span class="icon-bar"></span>
+			<span class="icon-bar"></span>
+        </button>
+	</div>
+	<div class="navbar-collapse collapse" id="topNavigation">
+		<ul class="nav navbar-nav">
+			
+			<li class="dropdown">
+				<a href="modules.list.html" class="dropdown-toggle" data-toggle="dropdown">Modules<b class="caret"></b></a>
+				<ul class="dropdown-menu ">
+					<li><a href="module-bajaux_commands_Command.html">bajaux/commands/Command</a></li><li><a href="module-bajaux_commands_CommandGroup.html">bajaux/commands/CommandGroup</a></li><li><a href="module-bajaux_commands_ToggleCommand.html">bajaux/commands/ToggleCommand</a></li><li><a href="module-bajaux_commands_ToggleCommandGroup.html">bajaux/commands/ToggleCommandGroup</a></li><li><a href="module-bajaux_container_wb_Clipboard.html">bajaux/container/wb/Clipboard</a></li><li><a href="module-bajaux_container_wb_StringList.html">bajaux/container/wb/StringList</a></li><li><a href="module-bajaux_dragdrop_dragDropUtils.html">bajaux/dragdrop/dragDropUtils</a></li><li><a href="module-bajaux_dragdrop_Envelope.html">bajaux/dragdrop/Envelope</a></li><li><a href="module-bajaux_dragdrop_NavNodeEnvelope.html">bajaux/dragdrop/NavNodeEnvelope</a></li><li><a href="module-bajaux_dragdrop_StringEnvelope.html">bajaux/dragdrop/StringEnvelope</a></li><li><a href="module-bajaux_events.html">bajaux/events</a></li><li><a href="module-bajaux_icon_iconUtils.html">bajaux/icon/iconUtils</a></li><li><a href="module-bajaux_lifecycle_WidgetManager.html">bajaux/lifecycle/WidgetManager</a></li><li><a href="module-bajaux_mixin_batchLoadMixin.html">bajaux/mixin/batchLoadMixin</a></li><li><a href="module-bajaux_mixin_batchSaveMixin.html">bajaux/mixin/batchSaveMixin</a></li><li><a href="module-bajaux_mixin_responsiveMixIn.html">bajaux/mixin/responsiveMixIn</a></li><li><a href="module-bajaux_mixin_subscriberMixIn.html">bajaux/mixin/subscriberMixIn</a></li><li><a href="module-bajaux_Properties.html">bajaux/Properties</a></li><li><a href="module-bajaux_registry_Registry.html">bajaux/registry/Registry</a></li><li><a href="module-bajaux_registry_RegistryEntry.html">bajaux/registry/RegistryEntry</a></li><li><a href="module-bajaux_spandrel.html">bajaux/spandrel</a></li><li><a href="module-bajaux_spandrel_jsx.html">bajaux/spandrel/jsx</a></li><li><a href="module-bajaux_util_CommandButton.html">bajaux/util/CommandButton</a></li><li><a href="module-bajaux_util_CommandButtonGroup.html">bajaux/util/CommandButtonGroup</a></li><li><a href="module-bajaux_util_SaveCommand.html">bajaux/util/SaveCommand</a></li><li><a href="module-bajaux_Validators.html">bajaux/Validators</a></li><li><a href="module-bajaux_Widget.html">bajaux/Widget</a></li>
+				</ul>
+			</li>
+			
+			<li class="dropdown">
+				<a href="interfaces.list.html" class="dropdown-toggle" data-toggle="dropdown">Interfaces<b class="caret"></b></a>
+				<ul class="dropdown-menu ">
+					<li><a href="module-bajaux_commands_Command-Undoable.html">bajaux/commands/Command~Undoable</a></li>
+				</ul>
+			</li>
+			
+			<li class="dropdown">
+				<a href="tutorials.list.html" class="dropdown-toggle" data-toggle="dropdown">Tutorials<b class="caret"></b></a>
+				<ul class="dropdown-menu ">
+					<li><a href="tutorial-1-mfw-gettingStarted.html">Getting Started - MyFirstWidget</a></li><li><a href="tutorial-2-mfw-modifying.html">Saving Modifications to Station</a></li><li><a href="tutorial-3-mfw-dashboarding.html">Making your Widget Dashboardable</a></li><li><a href="tutorial-spandrel.html">Building Composite Widgets With spandrel</a></li>
+				</ul>
+			</li>
+			
+		</ul>
+        
+            <div class="col-sm-3 col-md-3">
+                <form class="navbar-form" role="search">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search" name="q" id="search-input">
+                        <div class="input-group-btn">
+                            <button class="btn btn-default" id="search-submit"><i class="glyphicon glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        
+	</div>
+
+</div>
+</div>
+
+
+<div class="container" id="toc-content">
+<div class="row">
+
+	
+	<div class="col-md-12">
+	
+		<div id="main">
+			<section class="tutorial-section">
+
+<header>
+    
+
+    <h2>Saving Modifications to Station</h2>
+</header>
+
+<article>
+    <p>This tutorial follows from <a href="tutorial-1-mfw-gettingStarted.html">Getting<br>
+Started - MyFirstWidget</a>.</p>
+<p>We're going to modify <code>MyFirstWidget</code> to enable a user to make changes to the<br>
+<code>Ramp</code> Component on the Station through your <code>Widget</code>.</p>
+<p>We will also introduce Templates, Lexicons, and CSS to simplify your modular<br>
+HTML design.</p>
+<h2>Outline</h2>
+<pre class="prettyprint source"><code>+- myFirstModule
+   +- myFirstModule-ux
+      +- src
+      |  +- com
+      |  |  +- companyname
+      |  |     +- myFirstModule
+      |  |        +- ux
+      |  |           +- BMyFirstWidget.java
+      |  +- rc
+      |     +- templates
+      |     |  +- MyFirstWidget.hbs -------------------------------------- *NEW*
+      |     +- myFirstModule.css ----------------------------------------- *NEW*
+      |     +- MyFirstWidget.js --------------------------------------*MODIFIED*
+      +- module.lexicon -------------------------------------------------- *NEW*
+      +- module-include.xml
+      +- myFirstModule-ux.gradle
+</code></pre>
+<ul>
+<li><code>MyFirstWidget.hbs</code>: a template file holding the HTML for <code>MyFirstWidget</code>.</li>
+<li><code>myFirstModule.css</code>: a file holding all of the module's CSS.</li>
+<li><code>module.lexicon</code>: a file holding the user-facing text elements of all of the<br>
+module's <code>Widgets</code>.</li>
+</ul>
+<h2>Templates</h2>
+<p>Since our HTML will be getting more complicated, we're going to show you a<br>
+better way to add it to your <code>Widget</code>. Piecing it together within the JavaScript<br>
+itself makes it harder to follow and much more difficult to edit in the future.</p>
+<p>In the first tutorial, we had a simple HTML <code>input</code> DOM element that was updated<br>
+every time the <code>out</code> Property of a <code>Ramp</code> Component changed on the server. Now<br>
+we're going to add two additional form elements: a text input and check box to<br>
+view and edit a <code>Ramp</code>'s <code>amplitude</code> and <code>enabled</code> Properties respectively. To<br>
+do this, our <code>Widget</code> is going to use a client side JavaScript template library<br>
+called <a href="http://handlebarsjs.com/">Handlebars</a>. This allows us to keep our HTML<br>
+in a separate template file and then 'require' it into our <code>Widget</code>.</p>
+<h3>MyFirstWidget.hbs</h3>
+<pre class="prettyprint source lang-html"><code>&#60;div class='my-first-widget'&#62;
+  &#60;div&#62;
+    &#60;label&#62;{{value}}: &#60;label&#62;
+    &#60;input class='my-first-widget-value' type='text' value='{{loading}}' readonly='readonly'/&#62;
+  &#60;/div&#62;
+  &#60;div&#62;
+    {{changeValues}}
+  &#60;/div&#62;
+  &#60;div&#62;
+    &#60;label&#62;{{amplitude}}: &#60;label&#62;
+    &#60;input class='my-first-widget-amplitude' type='text' value='{{loading}}' /&#62;
+  &#60;/div&#62;
+  &#60;div&#62;
+    &#60;label&#62;{{enabled}}: &#60;label&#62;
+    &#60;input class='my-first-widget-enabled' type='checkbox' value='Enabled' /&#62;
+  &#60;/div&#62;
+&#60;/div&#62;
+</code></pre>
+<p>The file name does not need to match, but this convention helps easily<br>
+distinguish which templates belong to which JavaScript files.</p>
+<p>{{variables}} within double brackets are filled in by <code>MyFirstWidget.js</code>.</p>
+<h2>Modifying, Reading, and Saving a Widget</h2>
+<p>We can now add some additional methods to our JavaScript <code>Widget</code> to handle DOM<br>
+modification, reading and saving the data back to the Server.</p>
+<h3>Workflow</h3>
+<p>Firstly, it's important to understand the workflow. When a view with a <code>Widget</code><br>
+is loaded, the <code>Widget</code> is...</p>
+<ul>
+<li>
+<p><strong>Initialized</strong>: The DOM for the <code>Widget</code> is created and attached.</p>
+</li>
+<li>
+<p><strong>Loaded</strong>: A value is loaded in and the widget updates the DOM accordingly.</p>
+</li>
+</ul>
+<p>At this point the page is loaded, and the <code>Widget</code> is loaded with a value and<br>
+waiting for user interaction...</p>
+<ul>
+<li>
+<p><strong>Modified</strong>: We want the the <code>Widget</code> to be notified when certain parts of it<br>
+are changed by the user. Once a <code>Widget</code> is marked as modified, changes are not<br>
+saved immediately back to the station. The user may choose to save, or they will<br>
+be asked if they want to save changes when navigating away from the view.</p>
+<ul>
+<li><a href="Widget.html#setModified">setModified(true)</a> is called to modify the<br>
+<code>Widget</code> when one of the DOM elements change.</li>
+</ul>
+</li>
+<li>
+<p><strong>Read</strong>: The <a href="Widget.html#doRead">doRead</a> method is overridden. Data is<br>
+extracted back out of the DOM. Please note, a BajaScript Ramp Component<br>
+doesn't have to be created to capture this data. It just reads out the data<br>
+into a plain old JavaScript object that can be validated and saved.</p>
+</li>
+<li>
+<p><strong>Validated</strong>: The data is validated. For this tutorial we're not using any<br>
+validator functions but it's still important to point them out. The validator<br>
+functions will receive the output of <code>doRead()</code>.</p>
+</li>
+<li>
+<p><strong>Saved</strong>: The <a href="Widget.html#doSave">doSave</a> method is overridden so the data<br>
+can be saved back to the Server. In this case, the BajaScript Ramp Component<br>
+will have its Properties updated.</p>
+</li>
+</ul>
+<h2>MyFirstWidget.js - modified</h2>
+<pre class="prettyprint source lang-javascript"><code>/**
+ * A module defining `MyFirstWidget`.
+ *
+ * @module nmodule/myFirstModule/rc/MyFirstWidget
+ *
+ * Note that certain module IDs include an exclamation point (!). The '!'
+ * character indicates the use of a RequireJS plugin. The plugins used for this
+ * module include:
+ *
+ * - BajaScript (baja!): ensures that BajaScript has fully started
+ * - Handlebars (hbs!): import Handlebars templates
+ * - CSS (css!): import a CSS stylesheet for this `Widget`
+ */
+define(['baja!', //------------------------------------------------------- *NEW*
+        'bajaux/mixin/subscriberMixIn',
+        'bajaux/util/SaveCommand', //------------------------------------- *NEW*
+        'bajaux/Widget',
+        'css!nmodule/myFirstModule/rc/myFirstModule', //------------------ *NEW*
+        'hbs!nmodule/myFirstModule/rc/templates/MyFirstWidget', //-------- *NEW*
+        'jquery', //------------------------------------------------------ *NEW*
+        'lex!myFirstModule', //------------------------------------------- *NEW*
+        'Promise'], function ( //----------------------------------------- *NEW*
+        baja,
+        subscriberMixIn,
+        SaveCommand,
+        Widget,
+        css,
+        template,
+        $,
+        lexs, //---------------------------------------------------------- *NEW*
+        Promise) {
+
+  'use strict';
+
+  var myFirstModuleLex = lexs[0]; //-------------------------------------- *NEW*
+
+  function getAmpDom(dom) { //-------------------------------------------- *NEW*
+    return dom.find('.my-first-widget-amplitude');
+  }
+
+  function getEnabledDom(dom) { //---------------------------------------- *NEW*
+    return dom.find('.my-first-widget-enabled');
+  }
+
+  function getValueDom(dom) { //------------------------------------------ *NEW*
+    return dom.find('.my-first-widget-value');
+  }
+
+  /**
+   * An editor for working with `kitControl:Ramp` instances.
+   *
+   * @class
+   * @extends module:bajaux/Widget
+   * @alias module:nmodule/myFirstModule/rc/MyFirstWidget
+   */
+  var MyFirstWidget = function () {
+      Widget.apply(this, arguments);
+      subscriberMixIn(this);
+
+    // Add a Save Command to allow the user to save the `Widget`.
+    this.getCommandGroup().add(new SaveCommand()); //--------------------- *NEW*
+  };
+  MyFirstWidget.prototype = Object.create(Widget.prototype);
+  MyFirstWidget.prototype.constructor = MyFirstWidget;
+
+  /**
+   * Initialize the `MyFirstWidget`.
+   *
+   * Update the contents of the DOM in which the `Widget` is initialized. This
+   * function uses the Handlebars template we imported to generate the HTML.
+   *
+   * This function also sets up jQuery event handlers. By default, handlers
+   * registered on the `dom` parameter, like then ones we arm in this function,
+   * will be automatically cleaned up when the `Widget` is destroyed. Any
+   * additional handlers (on child elements of the `dom` parameter, say, or on
+   * elements outside of this `Widget`) would need to be cleaned up in
+   * `doDestroy()` in order to prevent memory leaks.
+   *
+   * @param {JQuery} dom - The DOM element into which to load this `Widget`
+   */
+  MyFirstWidget.prototype.doInitialize = function (dom) {
+    var widget = this;
+
+    // The template function returns the contents of MyFirstWidget.hbs, but with
+    // variables like {{value}} filled in using the properties of the object
+    // argument.
+    dom.html(template({ //------------------------------------------------ *NEW*
+      value: myFirstModuleLex.get('MyFirstWidget.value'),
+      changeValues: myFirstModuleLex.get('MyFirstWidget.changeValues'),
+      amplitude: myFirstModuleLex.get('MyFirstWidget.amplitude'),
+      enabled: myFirstModuleLex.get('MyFirstWidget.enabled'),
+      loading: myFirstModuleLex.get('MyFirstWidget.loading')
+    }));
+
+    // When the user makes a change, mark the `Widget` as modified using
+    // setModified(true).
+    dom.on('input', '.my-first-widget-amplitude', function () { //-------- *NEW*
+      widget.setModified(true);
+    });
+    dom.on('change', '.my-first-widget-enabled', function () { //--------- *NEW*
+      widget.setModified(true);
+    });
+  };
+
+  /**
+   * Load a `kitControl:Ramp`.
+   *
+   * @param {baja.Component} ramp - an instance of `kitControl:Ramp`
+   */
+  MyFirstWidget.prototype.doLoad = function (ramp) {
+    var widget = this,
+        dom = widget.jq(),
+        valueDom = getValueDom(dom),
+        ampDom = getAmpDom(dom),
+        enabledDom = getEnabledDom(dom);
+
+    // Update the DOM to reflect the Ramp's current values.
+    function update() { //------------------------------------------- *MODIFIED*
+      valueDom.val(ramp.getOutDisplay());
+
+      // Only update the editable DOM if the `Widget` isn't modified.
+      if (!widget.isModified()) {
+        
+        // Don't reset the user's cursor every time the value refreshes if the
+        // input box has focus. They may be trying to select or edit the
+        // contents.
+        if (!ampDom.is(':focus')) {
+          ampDom.val(ramp.getAmplitudeDisplay());
+        }
+        enabledDom.prop('checked', ramp.getEnabled());
+      }
+    }
+    
+    this.getSubscriber().attach('changed', update);
+    update();
+  };
+
+  /**
+   * Read a new object with the current state of `enabled` and `amplitude`
+   * being extracted from the dom.
+   *
+   * @returns {Object}
+   */
+  MyFirstWidget.prototype.doRead = function () { //----------------------- *NEW*
+    var dom = this.jq();
+
+    return {
+      enabled: getEnabledDom(dom).is(':checked'),
+      amplitude: parseFloat(getAmpDom(dom).val())
+    };
+  };
+
+  /**
+   * Save the user-entered changes to the loaded `kitControl:Ramp`.
+   *
+   * Note that the parameter to this function is the same as that resolved by
+   * doRead().
+   *
+   * @returns {Promise}
+   */
+  MyFirstWidget.prototype.doSave = function (readValue) { //-------------- *NEW*
+
+    // The Widget.value() method call is used to access the currently loaded
+    // value. This is the same value that's passed into the Widget.doLoad()
+    // method.
+    var ramp = this.value(),
+
+        // For the sake of efficiency, a BajaScript Batch object is used to
+        // write the changes back in one network call.
+        batch = new baja.comm.Batch(),
+  
+        promises = [
+          ramp.set({
+            slot: 'enabled',
+            value: readValue.enabled,
+            batch: batch 
+          }),
+          ramp.set({
+            slot: 'amplitude',
+            value: readValue.amplitude,
+            batch: batch 
+          })
+        ];
+
+    // Commit the changes in one network call.
+    batch.commit();
+
+    // Return a Promise so that the framework knows when the save has completed.
+    return Promise.all(promises);
+  };
+
+  return MyFirstWidget;
+});
+</code></pre>
+<h2>Lexicons</h2>
+<p>Lexicons allow the user to easily modify any text elements within your <code>Widget</code><br>
+that you choose, all in one place, without ever touching your code. This helps<br>
+your end user customize your <code>Widget</code> to fit their particular region or special<br>
+needs.</p>
+<p>This works very well in conjunction with using variables in your HTML templates.</p>
+<h3>module.lexicon</h3>
+<pre class="prettyprint source"><code>#
+# Lexicon for the my first module ux.
+#
+
+MyFirstWidget.value=Value
+MyFirstWidget.changeValues=Changing these inputs modifies the Widget, not the component. You must Save to push the changes to the station.
+MyFirstWidget.amplitude=Amplitude
+MyFirstWidget.enabled=Enabled
+MyFirstWidget.loading=Loading...
+</code></pre>
+<h3>Default Values</h3>
+<p>You can also set default values for lexicon entries within a JavaScript<br>
+<code>lex.get()</code> function call. This will help if <code>module.lexicon</code> is ever<br>
+unavailable. Even though this code allows the <code>Widget</code> to function without a<br>
+<code>module.lexicon</code> file, you should still create one so that the user can easily<br>
+find and customize the <code>Widget</code> text, all in one place.</p>
+<pre class="prettyprint source lang-javascript"><code>dom.html(template({
+  value: lex.get({
+    key: &quot;MyFirstWidget.value&quot;,
+    def: &quot;Value&quot;
+  }),
+  changeValues: lex.get({
+    key: &quot;MyFirstWidget.changeValues&quot;,
+    def: 'Changing these inputs modifies the Widget, not the ' +
+    'component. You must Save to push the changes to the station.'
+  }),
+  amplitude: lex.get({
+    key: &quot;MyFirstWidget.amplitude&quot;,
+    def: &quot;Amplitude&quot;
+  }),
+  enabled: lex.get({
+    key: &quot;MyFirstWidget.enabled&quot;,
+    def: &quot;Enabled&quot;
+  }),
+  loading: lex.get({
+    key: &quot;MyFirstWidget.loading&quot;,
+    def: &quot;Loading...&quot;
+  })
+}));
+</code></pre>
+<h2>CSS</h2>
+<p>The CSS RequireJS plug-in is being used to import a style sheet for the <code>Widget</code>.<br>
+Please note, since there may be other bajaux <code>Widgets</code> running along side yours<br>
+in the same view importing their own CSS, you must make your CSS selectors<br>
+unique. An easy way to do this is to include your <code>Widget's</code> name in the<br>
+selector, since that must also be unique already (e.g. <code>my-first-widget</code>).</p>
+<h3>MyFirstModule.css</h3>
+<pre class="prettyprint source lang-css"><code>.my-first-widget {
+  background-color: #E8E8E8;
+  padding: 5px;
+}
+
+.my-first-widget > div {
+  padding: 5px;
+}
+</code></pre>
+<h2>Next</h2>
+<p>See our <a href="tutorial-3-mfw-dashboarding.html">Making your Widget Dashboardable</a><br>
+tutorial!</p>
+</article>
+
+</section>
+
+		</div>
+	</div>
+
+	<div class="clearfix"></div>
+
+	
+
+</div>
+</div>
+
+
+    <div class="modal fade" id="searchResults">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">Search results</h4>
+          </div>
+          <div class="modal-body"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          </div>
+        </div><!-- /.modal-content -->
+      </div><!-- /.modal-dialog -->
+    </div>
+
+
+<footer>
+
+
+	<span class="copyright">
+	bajaux Copyright © 2023 Tridium. DocStrap Copyright © 2012-2013 the contributors to the JSDoc3 and DocStrap projects.
+	</span>
+
+<span class="jsdoc-message">
+	Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.6.6</a>
+	
+		on 2023-03-08T15:29:35+00:00
+	
+	using the <a href="https://github.com/docstrap/docstrap">DocStrap template</a>.
+</span>
+</footer>
+
+<script src="scripts/docstrap.lib.js"></script>
+<script src="scripts/toc.js"></script>
+
+    <script type="text/javascript" src="scripts/fulltext-search-ui.js"></script>
+
+
+<script>
+$( function () {
+	$( "[id*='$']" ).each( function () {
+		var $this = $( this );
+
+		$this.attr( "id", $this.attr( "id" ).replace( "$", "__" ) );
+	} );
+
+	$( ".tutorial-section pre, .readme-section pre, pre.prettyprint.source" ).each( function () {
+		var $this = $( this );
+
+		var example = $this.find( "code" );
+		exampleText = example.html();
+		var lang = /{@lang (.*?)}/.exec( exampleText );
+		if ( lang && lang[1] ) {
+			exampleText = exampleText.replace( lang[0], "" );
+			example.html( exampleText );
+			lang = lang[1];
+		} else {
+			var langClassMatch = example.parent()[0].className.match(/lang\-(\S+)/);
+			lang = langClassMatch ? langClassMatch[1] : "javascript";
+		}
+
+		if ( lang ) {
+
+			$this
+			.addClass( "sunlight-highlight-" + lang )
+			.addClass( "linenums" )
+			.html( example.html() );
+
+		}
+	} );
+
+	Sunlight.highlightAll( {
+		lineNumbers : true,
+		showMenu : true,
+		enableDoclinks : true
+	} );
+
+	$.catchAnchorLinks( {
+        navbarOffset: 10
+	} );
+	$( "#toc" ).toc( {
+		anchorName  : function ( i, heading, prefix ) {
+			return $( heading ).attr( "id" ) || ( prefix + i );
+		},
+		selectors   : "#toc-content h1,#toc-content h2,#toc-content h3,#toc-content h4",
+		showAndHide : false,
+		smoothScrolling: true
+	} );
+
+	$( "#main span[id^='toc']" ).addClass( "toc-shim" );
+	$( '.dropdown-toggle' ).dropdown();
+
+    $( "table" ).each( function () {
+      var $this = $( this );
+      $this.addClass('table');
+    } );
+
+} );
+</script>
+
+
+
+<!--Navigation and Symbol Display-->
+
+
+<!--Google Analytics-->
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            SearcherDisplay.init();
+        });
+    </script>
+
+
+</body>
+</html>

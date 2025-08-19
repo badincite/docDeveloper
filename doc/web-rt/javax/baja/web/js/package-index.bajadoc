@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<package module="web" runtimeProfile="rt" name="javax.baja.web.js">
+<description/>
+<class packageName="javax.baja.web.js" name="BJsBuild"><description>This class declares one particular bundle of JavaScript, optimized by the&#xa; r.js optimizer (and probably minified as well).</description></class>
+<class packageName="javax.baja.web.js" name="JsInfo"><description>A data structure for holding JavaScript information.</description></class>
+<class packageName="javax.baja.web.js" name="BIJavaScript" category="interface"><description>An interface for JavaScript resources.</description></class>
+<class packageName="javax.baja.web.js" name="BIRequireJsConfig" category="interface"><description>Used to configure &lt;a href=&#x22;http://requirejs.org/docs/api.html#config&#x22;&gt;RequireJS&lt;/a&gt;.</description></class>
+</package>
+</bajadoc>

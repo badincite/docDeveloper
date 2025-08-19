@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<package module="platform" runtimeProfile="rt" name="com.tridium.platform.daemon.file">
+<description/>
+<class packageName="com.tridium.platform.daemon.file" name="BCacheAccessPolicy"/>
+<class packageName="com.tridium.platform.daemon.file" name="BCachedDaemonFileSpace"/>
+<class packageName="com.tridium.platform.daemon.file" name="BDaemonDirectoryStore"><description>FileStore implementation for a directory accessed through&#xa; a niagara daemon</description></class>
+<class packageName="com.tridium.platform.daemon.file" name="BDaemonFileSpace"><description>FileSpace implementation for the files which can be accessed&#xa; using a niagara daemon</description></class>
+<class packageName="com.tridium.platform.daemon.file" name="BDaemonFileStore"><description>FileStore implementation for a normal file accessed through&#xa; a niagara daemon</description></class>
+<class packageName="com.tridium.platform.daemon.file" name="BDefaultDaemonFileSpace"><description>FileSpace implementation for the files which can be accessed&#xa; using a niagara daemon</description></class>
+</package>
+</bajadoc>

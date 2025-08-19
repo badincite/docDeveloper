@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<package module="niagaraDriver" runtimeProfile="rt" name="com.tridium.nd.sysdef">
+<description/>
+<class packageName="com.tridium.nd.sysdef" name="BBogProvider"><description>The BBogProvider persists the system definition to the station BOG file.</description></class>
+<class packageName="com.tridium.nd.sysdef" name="BLocalSysDefStation"/>
+<class packageName="com.tridium.nd.sysdef" name="BNiagaraSysDefDeviceExt"/>
+<class packageName="com.tridium.nd.sysdef" name="BPersistTask"/>
+<class packageName="com.tridium.nd.sysdef" name="BProviderEvent"><description>This event is fired by a BSysDefProvider whenever a station is inserted,&#xa; updated, or deleted.</description></class>
+<class packageName="com.tridium.nd.sysdef" name="BProviderState"/>
+<class packageName="com.tridium.nd.sysdef" name="BProviderStation"><description>A BProviderStation is the abstraction that every BSysDefProvider must be&#xa; able to work with for the purposes of storing stations into the provider,&#xa; and returning them out of the provider.</description></class>
+<class packageName="com.tridium.nd.sysdef" name="BResolveBits"/>
+<class packageName="com.tridium.nd.sysdef" name="BRoleManager"/>
+<class packageName="com.tridium.nd.sysdef" name="BSyncTask"/>
+<class packageName="com.tridium.nd.sysdef" name="BSysDefChannel"/>
+<class packageName="com.tridium.nd.sysdef" name="BSysDefProvider"><description>The base class that all System Definition providers must inherit from.</description></class>
+<class packageName="com.tridium.nd.sysdef" name="BSysDefVersion"/>
+</package>
+</bajadoc>

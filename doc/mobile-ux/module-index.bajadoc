@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<module name="mobile" runtimeProfile="ux" bajaVersion="0" vendor="com.tridium.niagara.modules" vendorVersion="4.12.2.16">
+<description></description>
+<package name="javax.baja.mobile.theme"/>
+<package name="javax.baja.mobile.fieldeditor"/>
+<class packageName="javax.baja.mobile.fieldeditor" name="BMobileFieldEditor"><description>This class can be extended to inject new Field Editors in a Mobile View.</description></class>
+<class packageName="javax.baja.mobile.theme" name="BMobileTheme"><description>Defines a collection of CSS resources to be used as custom themes in Niagara Mobile Apps.</description></class>
+</module>
+</bajadoc>

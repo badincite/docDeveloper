@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<package module="file" runtimeProfile="rt" name="com.tridium.file.exporters">
+<description/>
+<class packageName="com.tridium.file.exporters" name="BITableToCsv"><description>BITableToCsv.</description></class>
+<class packageName="com.tridium.file.exporters" name="BITableToHtml"><description>BITableToHtml.</description></class>
+<class packageName="com.tridium.file.exporters" name="BITableToText"><description>BITableToText.</description></class>
+</package>
+</bajadoc>

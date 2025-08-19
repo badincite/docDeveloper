@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<class module="niagaraDriver" runtimeProfile="rt" qualifiedName="com.tridium.nd.BNSpaceScheme" name="BNSpaceScheme" packageName="com.tridium.nd" public="true">
+<description>
+&lt;p&gt;BNSpaceScheme &#x22;nspace:&#x22; to a BComponentSpace or BVirtualComponentSpace.&lt;/p&gt;&#xa;&#xa; &lt;p&gt;Introduced in Niagara 4.4, this scheme allows for an optional&#xa; body String that indicates a target station name. At resolution time, if this station name body&#xa; is empty, it will just return the default station space for the current session.&#xa; If the station name body is present, it will first check to see if the station name matches&#xa; that of the default station space for the current session and return it if so.&#xa; If the station name body is present and doesn&#x27;t match the default station space for the&#xa; current session, lastly it will attempt to lookup a matching NiagaraStation (by name) in the&#xa; NiagaraNetwork and return its virtual component space (if available). If a station name is&#xa; present in the body and doesn&#x27;t match any of the above criteria, an UnresolvedException occurs at&#xa; resolution time.&lt;/p&gt;
+</description>
+<tag name="@author">Scott Hoye</tag>
+<tag name="@creation">14 Feb 17</tag>
+<tag name="@since">Niagara 4.4</tag>
+<extends>
+<type class="javax.baja.space.BSpaceScheme"/>
+</extends>
+<annotation><type class="javax.baja.nre.annotations.NiagaraSingleton"/>
+</annotation>
+</class>
+</bajadoc>

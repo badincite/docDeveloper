@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<module name="platDataRecovery" runtimeProfile="wb" bajaVersion="0" vendor="com.tridium.niagara.modules" vendorVersion="4.12.2.16">
+<description>Data Recovery Service</description>
+<package name="com.tridium.platDataRecovery.ui"/>
+<class packageName="com.tridium.platDataRecovery.ui" name="BDataRecoveryBlockManagerView"><description>BDataRecoveryBlockManagerView permits viewing the current statistics&#xa; of a BDataRecoveryBlockManager--as such, it should be registered as an agent&#xa; for that type.</description></class>
+<class packageName="com.tridium.platDataRecovery.ui" name="BDataRecoveryConfigEditor"></class>
+<class packageName="com.tridium.platDataRecovery.ui" name="BDataRecoveryPersistenceCapacityFE"><description>BDataRecoveryPersistenceCapacityFE allows viewing and &#xa; editing of a BDataRecoveryPersistenceCapacity.</description></class>
+<class packageName="com.tridium.platDataRecovery.ui" name="BDataRecoveryServiceEditor"><description>BDataRecoveryServiceEditor provides a user friendly interface for controlling&#xa; the data recovery Configuration</description></class>
+<class packageName="com.tridium.platDataRecovery.ui" name="BDataRecoveryStorageBar"><description>BDataRecoveryStorageBar abstracts the BDataRecoveryBlockManager&#x27;s statistics&#xa; into a user friendly presentation.</description></class>
+</module>
+</bajadoc>

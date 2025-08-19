@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<module name="csmgrbase" runtimeProfile="rt" bajaVersion="0" vendor="com.tridium.niagara.modules" vendorVersion="4.12.2.16">
+<description>C-Store Manager Base Application</description>
+<package name="com.tridium.csmgrbase.datatypes"/>
+<class packageName="com.tridium.csmgrbase.datatypes" name="BCsReqCmd"><description>This class file represents a request command to an action&#xa;  invoked across a station to station connection.</description></class>
+<class packageName="com.tridium.csmgrbase.datatypes" name="BCsRspValue"><description>This class file represents a response value to an action&#xa;  invoked across a station to station connection.</description></class>
+</module>
+</bajadoc>

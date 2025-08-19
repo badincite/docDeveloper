@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<class module="platDataRecovery" runtimeProfile="wb" qualifiedName="com.tridium.platDataRecovery.ui.BDataRecoveryBlockManagerView" name="BDataRecoveryBlockManagerView" packageName="com.tridium.platDataRecovery.ui" public="true">
+<description>
+BDataRecoveryBlockManagerView permits viewing the current statistics&#xa; of a BDataRecoveryBlockManager--as such, it should be registered as an agent&#xa; for that type.
+</description>
+<tag name="@author">Mike James</tag>
+<tag name="@creation">August 15th</tag>
+<tag name="@version">Original</tag>
+<tag name="@since">Baja 3.5</tag>
+<extends>
+<type class="javax.baja.workbench.view.BWbComponentView"/>
+</extends>
+<implements>
+<type class="javax.baja.workbench.view.BWbComponentView$Attachable"/>
+</implements>
+</class>
+</bajadoc>

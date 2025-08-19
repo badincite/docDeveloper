@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<module name="platSerialQnx" runtimeProfile="rt" bajaVersion="0" vendor="com.tridium.niagara.modules" vendorVersion="4.12.2.16">
+<description>Niagara QNX Comm Driver</description>
+<package name="com.tridium.platSerial.qnx"/>
+<class packageName="com.tridium.platSerial.qnx" name="BSerialPortPlatformServiceQnx"><description>QNX implementation of the BSerialPortPlatformService.</description></class>
+<class packageName="com.tridium.platSerial.qnx" name="BSerialPortQnx"><description>QNX Variant of a serial port</description></class>
+</module>
+</bajadoc>

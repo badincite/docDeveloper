@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<class module="baja" runtimeProfile="rt" qualifiedName="javax.baja.naming.OrdQuery" name="OrdQuery" packageName="javax.baja.naming" public="true" interface="true" abstract="true" category="interface">
+<description>
+OrdQuery encapsulates a single query within a BOrd.  &#xa; A query is composed of a scheme id and an ASCII body.
+</description>
+<tag name="@author">Brian Frank</tag>
+<tag name="@creation">3 Jan 03</tag>
+<tag name="@version">$Revision: 9$ $Date: 3/28/05 9:23:01 AM EST$</tag>
+<tag name="@since">Baja 1.0</tag>
+<!-- javax.baja.naming.OrdQuery.getScheme() -->
+<method name="getScheme"  public="true" abstract="true">
+<description>
+Get the scheme id of the query.
+</description>
+<return>
+<type class="java.lang.String"/>
+</return>
+</method>
+
+<!-- javax.baja.naming.OrdQuery.getBody() -->
+<method name="getBody"  public="true" abstract="true">
+<description>
+Get the ASCII body of the query.
+</description>
+<return>
+<type class="java.lang.String"/>
+</return>
+</method>
+
+<!-- javax.baja.naming.OrdQuery.isHost() -->
+<method name="isHost"  public="true" abstract="true">
+<description>
+Return if this OrdQuery is an host.  Host queries are&#xa; absolute and resolve to a BHost.  Since host queries are &#xa; absolute they trump any queries to their left during &#xa; normalization.
+</description>
+<return>
+<type class="boolean"/>
+</return>
+</method>
+
+<!-- javax.baja.naming.OrdQuery.isSession() -->
+<method name="isSession"  public="true" abstract="true">
+<description>
+Return if this OrdQuery is a session.  Sessions queries &#xa; are absolute within a host, and resolve to a BISession.
+</description>
+<return>
+<type class="boolean"/>
+</return>
+</method>
+
+<!-- javax.baja.naming.OrdQuery.normalize(javax.baja.naming.OrdQueryList, int) -->
+<method name="normalize"  public="true" abstract="true">
+<description>
+This method is called during BOrd.normalize() to give&#xa; each query the ability to normalize itself.  The&#xa; index specifies the location of this query in the &#xa; parsed queries list.  This method allows OrdQueries to &#xa; merge or truncate relative ords.
+</description>
+<parameter name="list">
+<type class="javax.baja.naming.OrdQueryList"/>
+</parameter>
+<parameter name="index">
+<type class="int"/>
+</parameter>
+<return>
+<type class="void"/>
+</return>
+</method>
+
+<!-- javax.baja.naming.OrdQuery.toString() -->
+<method name="toString"  public="true" abstract="true">
+<description>
+Return &lt;code&gt;scheme + &amp;#x22;:&amp;#x22; + body&lt;/code&gt;.
+</description>
+<return>
+<type class="java.lang.String"/>
+</return>
+</method>
+
+</class>
+</bajadoc>

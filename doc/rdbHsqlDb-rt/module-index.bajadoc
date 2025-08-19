@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<module name="rdbHsqlDb" runtimeProfile="rt" bajaVersion="0" vendor="com.tridium.niagara.modules" vendorVersion="4.12.2.16">
+<description>HsqlDb Relational Database Management</description>
+<package name="com.tridium.rdb.hsqldb"/>
+<class packageName="com.tridium.rdb.hsqldb" name="BHsqlDatabase"><description>BHsqlDatabase models a HsqlDb relational database.</description></class>
+<class packageName="com.tridium.rdb.hsqldb" name="BHsqlPassword"><description>BHsqlPassword is used as a dialog to set hsql password action of BHsqlDatabase.</description></class>
+</module>
+</bajadoc>

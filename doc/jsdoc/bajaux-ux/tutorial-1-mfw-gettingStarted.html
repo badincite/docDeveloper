@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width">
+	<title>bajaux Tutorial: Getting Started - MyFirstWidget</title>
+
+	<!--[if lt IE 9]>
+	<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+	<![endif]-->
+	<link type="text/css" rel="stylesheet" href="styles/sunlight.default.css">
+
+	<link type="text/css" rel="stylesheet" href="styles/site.cerulean.css">
+
+</head>
+
+<body>
+
+<div class="navbar navbar-default navbar-fixed-top navbar-inverse">
+<div class="container">
+	<div class="navbar-header">
+		<a class="navbar-brand" href="index.html">bajaux</a>
+		<button class="navbar-toggle" type="button" data-toggle="collapse" data-target="#topNavigation">
+			<span class="icon-bar"></span>
+			<span class="icon-bar"></span>
+			<span class="icon-bar"></span>
+        </button>
+	</div>
+	<div class="navbar-collapse collapse" id="topNavigation">
+		<ul class="nav navbar-nav">
+			
+			<li class="dropdown">
+				<a href="modules.list.html" class="dropdown-toggle" data-toggle="dropdown">Modules<b class="caret"></b></a>
+				<ul class="dropdown-menu ">
+					<li><a href="module-bajaux_commands_Command.html">bajaux/commands/Command</a></li><li><a href="module-bajaux_commands_CommandGroup.html">bajaux/commands/CommandGroup</a></li><li><a href="module-bajaux_commands_ToggleCommand.html">bajaux/commands/ToggleCommand</a></li><li><a href="module-bajaux_commands_ToggleCommandGroup.html">bajaux/commands/ToggleCommandGroup</a></li><li><a href="module-bajaux_container_wb_Clipboard.html">bajaux/container/wb/Clipboard</a></li><li><a href="module-bajaux_container_wb_StringList.html">bajaux/container/wb/StringList</a></li><li><a href="module-bajaux_dragdrop_dragDropUtils.html">bajaux/dragdrop/dragDropUtils</a></li><li><a href="module-bajaux_dragdrop_Envelope.html">bajaux/dragdrop/Envelope</a></li><li><a href="module-bajaux_dragdrop_NavNodeEnvelope.html">bajaux/dragdrop/NavNodeEnvelope</a></li><li><a href="module-bajaux_dragdrop_StringEnvelope.html">bajaux/dragdrop/StringEnvelope</a></li><li><a href="module-bajaux_events.html">bajaux/events</a></li><li><a href="module-bajaux_icon_iconUtils.html">bajaux/icon/iconUtils</a></li><li><a href="module-bajaux_lifecycle_WidgetManager.html">bajaux/lifecycle/WidgetManager</a></li><li><a href="module-bajaux_mixin_batchLoadMixin.html">bajaux/mixin/batchLoadMixin</a></li><li><a href="module-bajaux_mixin_batchSaveMixin.html">bajaux/mixin/batchSaveMixin</a></li><li><a href="module-bajaux_mixin_responsiveMixIn.html">bajaux/mixin/responsiveMixIn</a></li><li><a href="module-bajaux_mixin_subscriberMixIn.html">bajaux/mixin/subscriberMixIn</a></li><li><a href="module-bajaux_Properties.html">bajaux/Properties</a></li><li><a href="module-bajaux_registry_Registry.html">bajaux/registry/Registry</a></li><li><a href="module-bajaux_registry_RegistryEntry.html">bajaux/registry/RegistryEntry</a></li><li><a href="module-bajaux_spandrel.html">bajaux/spandrel</a></li><li><a href="module-bajaux_spandrel_jsx.html">bajaux/spandrel/jsx</a></li><li><a href="module-bajaux_util_CommandButton.html">bajaux/util/CommandButton</a></li><li><a href="module-bajaux_util_CommandButtonGroup.html">bajaux/util/CommandButtonGroup</a></li><li><a href="module-bajaux_util_SaveCommand.html">bajaux/util/SaveCommand</a></li><li><a href="module-bajaux_Validators.html">bajaux/Validators</a></li><li><a href="module-bajaux_Widget.html">bajaux/Widget</a></li>
+				</ul>
+			</li>
+			
+			<li class="dropdown">
+				<a href="interfaces.list.html" class="dropdown-toggle" data-toggle="dropdown">Interfaces<b class="caret"></b></a>
+				<ul class="dropdown-menu ">
+					<li><a href="module-bajaux_commands_Command-Undoable.html">bajaux/commands/Command~Undoable</a></li>
+				</ul>
+			</li>
+			
+			<li class="dropdown">
+				<a href="tutorials.list.html" class="dropdown-toggle" data-toggle="dropdown">Tutorials<b class="caret"></b></a>
+				<ul class="dropdown-menu ">
+					<li><a href="tutorial-1-mfw-gettingStarted.html">Getting Started - MyFirstWidget</a></li><li><a href="tutorial-2-mfw-modifying.html">Saving Modifications to Station</a></li><li><a href="tutorial-3-mfw-dashboarding.html">Making your Widget Dashboardable</a></li><li><a href="tutorial-spandrel.html">Building Composite Widgets With spandrel</a></li>
+				</ul>
+			</li>
+			
+		</ul>
+        
+            <div class="col-sm-3 col-md-3">
+                <form class="navbar-form" role="search">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search" name="q" id="search-input">
+                        <div class="input-group-btn">
+                            <button class="btn btn-default" id="search-submit"><i class="glyphicon glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        
+	</div>
+
+</div>
+</div>
+
+
+<div class="container" id="toc-content">
+<div class="row">
+
+	
+	<div class="col-md-12">
+	
+		<div id="main">
+			<section class="tutorial-section">
+
+<header>
+    
+
+    <h2>Getting Started - MyFirstWidget</h2>
+</header>
+
+<article>
+    <p>In this first tutorial, we're going to create a new Niagara Module with a very<br>
+simple <code>Widget</code> that simply displays the value of a <code>Ramp</code> Component from the<br>
+<code>kitControl</code> palette. This View will render seamlessly in both Workbench and Hx.</p>
+<h2>Outline</h2>
+<p>Our new Niagara Module will have the following directory structure:</p>
+<pre class="prettyprint source"><code>+- myFirstModule
+   +- myFirstModule-ux
+      +- src
+      |  +- com
+      |  |  +- companyname
+      |  |     +- myFirstModule
+      |  |        +- ux
+      |  |           +- BMyFirstWidget.java
+      |  +- rc
+      |     +- MyFirstWidget.js
+      +- module-include.xml
+      +- myFirstModule-ux.gradle
+</code></pre>
+<ul>
+<li>
+<p>All of the code for a bajaux <code>Widget</code> goes into the <code>-ux</code> module subdirectory.<br>
+(Workbench and Hx Views belong in <code>-wb</code>)</p>
+<ul>
+<li><code>BMyFirstWidget.java</code>: a Java class to register our JavaScript with the<br>
+Niagara Framework.</li>
+<li><code>MyFirstWidget.js</code>: the JavaScript bajaux <code>Widget</code>.</li>
+<li><code>module-include.xml</code>: declares type information and registers the <code>Widget</code> as<br>
+a View on kitControl's Ramp Component.</li>
+<li><code>myFirstModule-ux.gradle</code>: used to build the JAR file.</li>
+</ul>
+</li>
+</ul>
+<h2>MyFirstWidget.js</h2>
+<pre class="prettyprint source lang-javascript"><code>/**
+ * A module defining `MyFirstWidget`.
+ *
+ * @module nmodule/myFirstModule/rc/MyFirstWidget
+ */
+define(['bajaux/mixin/subscriberMixIn',
+        'bajaux/Widget'], function (
+        subscriberMixIn,
+        Widget) {
+
+  'use strict';
+
+  /**
+   * An editor for working with `kitControl:Ramp` instances. 
+   *
+   * @class
+   * @extends module:bajaux/Widget
+   * @alias module:nmodule/myFirstModule/rc/MyFirstWidget
+   */
+  var MyFirstWidget = function () {
+    Widget.apply(this, arguments);
+    subscriberMixIn(this);
+  };
+
+  // Extend and set up prototype chain
+  MyFirstWidget.prototype = Object.create(Widget.prototype);
+  MyFirstWidget.prototype.constructor = MyFirstWidget;
+
+  /**
+   * Describe how your `Widget` does its initial setup of the DOM.
+   * 
+   * @param {JQuery} dom - The DOM element into which to load this `Widget`
+   */
+  MyFirstWidget.prototype.doInitialize = function (dom) {
+    dom.html('&#60;input type=&quot;text&quot; value=&quot;value goes here&quot; /&#62;');
+  };
+
+  /**
+   * Describe how your `Widget` loads in a value.
+   * 
+   * Thanks to `subscriberMixIn`, we can subscribe to changes to the Ramp
+   * component to ensure that the DOM is always kept up to date.
+   *
+   * @param {baja.Component} ramp - an instance of `kitControl:Ramp`.
+   */
+  MyFirstWidget.prototype.doLoad = function (ramp) {
+    var input = this.jq().find('input');
+
+    function update() {
+      input.val(ramp.getOut().getValueDisplay());
+    }
+
+    // Call update whenever a Property changes
+    this.getSubscriber().attach('changed', update);
+
+    // Call update for the first time.
+    update();
+  };
+
+  return MyFirstWidget;
+});
+</code></pre>
+<p>Even if you're new to JavaScript, this code shouldn't look too strange to you.<br>
+It simply loads a Niagara value into a JavaScript <code>Widget</code>...</p>
+<ul>
+<li>
+<p>The JavaScript code is wrapped in a 'define' function. This is how we write<br>
+<a href="http://requirejs.org/docs/whyamd.html">modular</a> JavaScript code.</p>
+</li>
+<li>
+<p>The JavaScript defines a new <code>MyFirstWidget</code> constructor that extends from<br>
+<code>Widget</code>.</p>
+</li>
+<li>
+<p><code>doInitialize</code> injects some HTML when the <code>Widget</code> is created.</p>
+<ul>
+<li>The dom object being passed in is a DOM element embedded in a<br>
+<a href="https://jquery.com/">jQuery</a> wrapper.</li>
+</ul>
+</li>
+<li>
+<p><code>doLoad</code> updates the HTML when the ramp is passed into the <code>Widget</code>.</p>
+<ul>
+<li>The value is a subscribed BajaScript proxy Component of the Ramp that sits<br>
+in the Station. It's already subscribed because the <code>Widget</code> uses a<br>
+<a href="subscriberMixIn.html">SubscriberMixIn</a>.</li>
+<li>The value will be automatically unsubscribed when the <code>Widget</code> is destroyed.</li>
+<li>The <a href="subscriberMixIn.html">SubscriberMixIn</a> automatically adds the<br>
+<code>getSubscriber</code> method to the <code>Widget</code>. This is used to attach a listener for<br>
+<code>changed</code> events.</li>
+<li>Every time a property on the Ramp Component changes, the <code>update</code> method<br>
+will be called to update the user interface.</li>
+</ul>
+</li>
+</ul>
+<h2>BMyFirstWidget.java</h2>
+<pre class="prettyprint source lang-java"><code>package com.mycompany.myFirstModule.ux;
+
+import javax.baja.naming.BOrd;
+import javax.baja.sys.BSingleton;
+import javax.baja.sys.Context;
+import javax.baja.sys.Sys;
+import javax.baja.sys.Type;
+import javax.baja.web.BIFormFactorMax;
+import javax.baja.web.js.BIJavaScript;
+import javax.baja.web.js.JsInfo;
+
+public final class BMyFirstWidget
+    extends BSingleton
+    implements BIJavaScript, BIFormFactorMax
+{
+  private BMyFirstWidget() {}
+  public static final BMyFirstWidget INSTANCE = new BMyFirstWidget();
+
+  @Override
+  public Type getType() { return TYPE; }
+  public static final Type TYPE = Sys.loadType(BMyFirstWidget.class);
+
+  public JsInfo getJsInfo(Context cx) { return jsInfo; }
+
+  private static final JsInfo jsInfo =
+      JsInfo.make(BOrd.make(&quot;module://myFirstModule/rc/MyFirstWidget.js&quot;));
+}
+</code></pre>
+<ul>
+<li>
+<p>This Java class is used just to inject the <code>MyFirstWidget.js</code> JavaScript<br>
+<code>Widget</code> into Niagara. The <code>Widget</code> itself is all written in JavaScript.</p>
+</li>
+<li>
+<p>The class implements <code>javax.baja.web.js.BIJavaScript</code> that marks the class up<br>
+as one that has JavaScript associated with it.</p>
+</li>
+<li>
+<p>The class implements <code>javax.baja.web.BIFormFactorMax</code> so it renders as a View<br>
+in Workbench and Hx.</p>
+</li>
+<li>
+<p>The class extends <code>javax.baja.sys.BSingleton</code> so a new instance of it doesn't<br>
+need to be created each time.</p>
+</li>
+</ul>
+<h2>module-include.xml</h2>
+<p>Declare <code>BMyFirstWidget</code> as an agent on <code>kitControl:Ramp</code> to register the<br>
+Widget as a View on the Ramp Component.</p>
+<pre class="prettyprint source lang-xml"><code>&#60;types&#62;
+  &#60;type class=&quot;com.companyname.myFirstModule.ux.BMyFirstWidget&quot; name=&quot;MyFirstWidget&quot;&#62;
+    &#60;agent&#62;
+      &#60;on type=&quot;kitControl:Ramp&quot;/&#62;
+    &#60;/agent&#62;
+  &#60;/type&#62;
+&#60;/types&#62;
+</code></pre>
+<h3>myFirstModule-ux.gradle</h3>
+<p>Add the following to the gradle file to ensure all relevant JavaScript files<br>
+are included in the built module...</p>
+<pre class="prettyprint source"><code>jar {
+  from('src') {
+    include 'rc/**/*.js'
+    exclude 'rc/**/*.built.js'
+    include 'rc/**/*.hbs'
+    include 'rc/**/*.css'
+  }
+}
+</code></pre>
+<h2>Results</h2>
+<p>Building this module will result in the Ramp Component having a new pure HTML5<br>
+View available in both Workbench and Hx...</p>
+<ul>
+<li>The same code is used in both Workbench and Hx environments.</li>
+<li>As it's a View, it can be accessed directly or added to a Px page.</li>
+<li>The code for the <code>Widget</code> is embedded in a distributable JAR file.</li>
+</ul>
+<h2>Next</h2>
+<p>See our <a href="tutorial-2-mfw-modifying.html">Saving Modifications to Station</a><br>
+tutorial.</p>
+</article>
+
+</section>
+
+		</div>
+	</div>
+
+	<div class="clearfix"></div>
+
+	
+
+</div>
+</div>
+
+
+    <div class="modal fade" id="searchResults">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">Search results</h4>
+          </div>
+          <div class="modal-body"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          </div>
+        </div><!-- /.modal-content -->
+      </div><!-- /.modal-dialog -->
+    </div>
+
+
+<footer>
+
+
+	<span class="copyright">
+	bajaux Copyright © 2023 Tridium. DocStrap Copyright © 2012-2013 the contributors to the JSDoc3 and DocStrap projects.
+	</span>
+
+<span class="jsdoc-message">
+	Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.6.6</a>
+	
+		on 2023-03-08T15:29:35+00:00
+	
+	using the <a href="https://github.com/docstrap/docstrap">DocStrap template</a>.
+</span>
+</footer>
+
+<script src="scripts/docstrap.lib.js"></script>
+<script src="scripts/toc.js"></script>
+
+    <script type="text/javascript" src="scripts/fulltext-search-ui.js"></script>
+
+
+<script>
+$( function () {
+	$( "[id*='$']" ).each( function () {
+		var $this = $( this );
+
+		$this.attr( "id", $this.attr( "id" ).replace( "$", "__" ) );
+	} );
+
+	$( ".tutorial-section pre, .readme-section pre, pre.prettyprint.source" ).each( function () {
+		var $this = $( this );
+
+		var example = $this.find( "code" );
+		exampleText = example.html();
+		var lang = /{@lang (.*?)}/.exec( exampleText );
+		if ( lang && lang[1] ) {
+			exampleText = exampleText.replace( lang[0], "" );
+			example.html( exampleText );
+			lang = lang[1];
+		} else {
+			var langClassMatch = example.parent()[0].className.match(/lang\-(\S+)/);
+			lang = langClassMatch ? langClassMatch[1] : "javascript";
+		}
+
+		if ( lang ) {
+
+			$this
+			.addClass( "sunlight-highlight-" + lang )
+			.addClass( "linenums" )
+			.html( example.html() );
+
+		}
+	} );
+
+	Sunlight.highlightAll( {
+		lineNumbers : true,
+		showMenu : true,
+		enableDoclinks : true
+	} );
+
+	$.catchAnchorLinks( {
+        navbarOffset: 10
+	} );
+	$( "#toc" ).toc( {
+		anchorName  : function ( i, heading, prefix ) {
+			return $( heading ).attr( "id" ) || ( prefix + i );
+		},
+		selectors   : "#toc-content h1,#toc-content h2,#toc-content h3,#toc-content h4",
+		showAndHide : false,
+		smoothScrolling: true
+	} );
+
+	$( "#main span[id^='toc']" ).addClass( "toc-shim" );
+	$( '.dropdown-toggle' ).dropdown();
+
+    $( "table" ).each( function () {
+      var $this = $( this );
+      $this.addClass('table');
+    } );
+
+} );
+</script>
+
+
+
+<!--Navigation and Symbol Display-->
+
+
+<!--Google Analytics-->
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            SearcherDisplay.init();
+        });
+    </script>
+
+
+</body>
+</html>

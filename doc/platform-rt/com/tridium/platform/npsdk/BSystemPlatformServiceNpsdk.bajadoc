@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<class module="platform" runtimeProfile="rt" qualifiedName="com.tridium.platform.npsdk.BSystemPlatformServiceNpsdk" name="BSystemPlatformServiceNpsdk" packageName="com.tridium.platform.npsdk" public="true">
+<description>
+Generic implementation of BSystemPlatformService for use by NPSDK
+</description>
+<tag name="@author">Mike James</tag>
+<tag name="@since">Niagara 3.8</tag>
+<extends>
+<type class="com.tridium.platform.BSystemPlatformService"/>
+</extends>
+</class>
+</bajadoc>

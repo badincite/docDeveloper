@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<module name="mcquay" runtimeProfile="wb" bajaVersion="0" vendor="com.tridium.niagara.modules" vendorVersion="4.12.2.16">
+<description>Niagara AX McQuay Driver</description>
+<package name="com.tridium.mcquay.ui"/>
+<class packageName="com.tridium.mcquay.ui" name="BMcQuayDeviceManager"><description>Modification History&#xa; Code modified on 26-5-2010 to fix one of the pacman issue i.e.</description></class>
+<class packageName="com.tridium.mcquay.ui" name="BMcQuayPointManager"><description>BMcQuayPointManager</description></class>
+<class packageName="com.tridium.mcquay.ui" name="BMcQuayPointManager.McQuayRegEnum"></class>
+</module>
+</bajadoc>

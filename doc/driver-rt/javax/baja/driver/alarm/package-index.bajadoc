@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<package module="driver" runtimeProfile="rt" name="javax.baja.driver.alarm">
+<description/>
+<class packageName="javax.baja.driver.alarm" name="BAlarmDeviceExt"><description>BAlarmDeviceExt is the base class for mapping native alarms&#xa; in a device into the Baja alarm framework.</description></class>
+</package>
+</bajadoc>

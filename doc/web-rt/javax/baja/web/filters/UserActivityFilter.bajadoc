@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<class module="web" runtimeProfile="rt" qualifiedName="javax.baja.web.filters.UserActivityFilter" name="UserActivityFilter" packageName="javax.baja.web.filters" public="true">
+<description>
+Resets the session&#x27;s timeout for each request. To have each request to your servlet&#xa; considered user activity, configure this filter on your servlet in your web.xml file.&#xa;&#xa; Example:&#xa; &lt;pre&gt;&#xa; &lt;filter&gt;&#xa;   &lt;filter-name&gt;myServletUserActivityFilter&lt;/filter-name&gt;&#xa;   &lt;filter-class&gt;javax.baja.web.filters.UserActivityFilter&lt;/filter-class&gt;&#xa; &lt;/filter&gt;&#xa; &lt;filter-mapping&gt;&#xa;   &lt;filter-name&gt;myServletUserActivityFilter&lt;/filter-name&gt;&#xa;   &lt;servlet-name&gt;myServlet&lt;/servlet-name&gt;&#xa; &lt;/filter-mapping&gt;&#xa; &lt;/pre&gt;
+</description>
+<tag name="@author">Patrick sager</tag>
+<tag name="@creation">5/8/2017</tag>
+<tag name="@since">Niagara 4.4</tag>
+<extends>
+<type class="java.lang.Object"/>
+</extends>
+<implements>
+<type class="javax.servlet.Filter"/>
+</implements>
+<!-- javax.baja.web.filters.UserActivityFilter() -->
+<constructor name="UserActivityFilter" public="true">
+<description/>
+</constructor>
+
+<!-- javax.baja.web.filters.UserActivityFilter.init(javax.servlet.FilterConfig) -->
+<method name="init"  public="true">
+<annotation><type class="java.lang.Override"/>
+</annotation>
+<description/>
+<parameter name="filterConfig">
+<type class="javax.servlet.FilterConfig"/>
+</parameter>
+<return>
+<type class="void"/>
+</return>
+<throws>
+<type class="javax.servlet.ServletException"/>
+</throws>
+</method>
+
+<!-- javax.baja.web.filters.UserActivityFilter.doFilter(javax.servlet.ServletRequest, javax.servlet.ServletResponse, javax.servlet.FilterChain) -->
+<method name="doFilter"  public="true">
+<annotation><type class="java.lang.Override"/>
+</annotation>
+<description/>
+<parameter name="req">
+<type class="javax.servlet.ServletRequest"/>
+</parameter>
+<parameter name="resp">
+<type class="javax.servlet.ServletResponse"/>
+</parameter>
+<parameter name="chain">
+<type class="javax.servlet.FilterChain"/>
+</parameter>
+<return>
+<type class="void"/>
+</return>
+<throws>
+<type class="java.io.IOException"/>
+</throws>
+<throws>
+<type class="javax.servlet.ServletException"/>
+</throws>
+</method>
+
+<!-- javax.baja.web.filters.UserActivityFilter.destroy() -->
+<method name="destroy"  public="true">
+<annotation><type class="java.lang.Override"/>
+</annotation>
+<description/>
+<return>
+<type class="void"/>
+</return>
+</method>
+
+</class>
+</bajadoc>

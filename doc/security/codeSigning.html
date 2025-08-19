@@ -1,0 +1,117 @@
+<!-- Htmldoc has been run -->
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<link rel='stylesheet' href='module://docDeveloper/rc/sunlight.default.css'>
+<!-- Auto-generated style sheet link --><link rel='StyleSheet' href='module://bajaui/doc/style.css' type='text/css' />
+<!-- Auto-generated js link for Activity Monitoring --><script type='text/javascript' src='module://web/rc/util/activityMonitor.js'></script>
+<script type='text/javascript'>window.addEventListener('load', activityMonitor.start);</script>
+</head>
+<body>
+<!-- Auto-generated Header NavBar --><p class="navbar">  <a href="/doc/index.html" class="navbar">Index</a> |  <a href="/doc/security/csrfProtection.html" class="navbar">Prev</a> |  Next</p>
+
+<script type='text/javascript' src='module://docDeveloper/rc/sunlight-min.js'></script>
+<script type='text/javascript' src='module://docDeveloper/rc/sunlight.java-min.js'></script>
+<script type='text/javascript' src='module://docDeveloper/rc/sunlight.javascript-min.js'></script>
+<script type='text/javascript' src='module://docDeveloper/rc/sunlight.xml-min.js'></script>
+<script type='text/javascript' src='module://docDeveloper/rc/sunlight.css-min.js'></script>
+<script type='text/javascript' src='module://docDeveloper/rc/niagara-sunlight-support.js'></script>
+
+<h1>Code Signing</h1>
+<h1>Overview</h1>
+<p>Code signing is the process of applying a digital signature to a piece of code so that it can later be verified that the code was written by a particular author and has not been modified. In Niagara, this allows us to verify that modules that are installed were written by a trusted author and helps to prevent malicious code from getting installed.</p>
+<p>We plan to roll out third party module signing requirements in phases starting in 4.8. See the main <a href="module://docModuleSign/doc/ExampleConcept-41FE0D3F.html">module signing</a> documentation for more information.</p>
+<h1>Default Signing Profile</h1>
+<p>Code signing is enabled by default in the Niagara build environment starting in 4.6. Any module you build will automatically be signed with a generic, auto-generated, self-signed certificate. After building a module, you will notice some files in <code>USER_HOME/.tridium/security</code>. The <code>niagara.signing.jks</code> file is the default signing profile keystore, and the <code>niagara.signing.xml</code> file stores settings for the signing profile. This is a good starting point and useful for development, but you will probably want to sign your modules with a different key when releasing, and you may want to use a CA signed certificate in development to make testing easier. To make changes to the signing profile, we can either modify the default signing profile, or create a new one.</p>
+<h1>Creating a Signing Profile</h1>
+<p>To create a signing profile, we first need a keystore that contains our signing keys. To create a new certificate and import it into a new keystore, execute the following command.</p>
+<p><code>keytool -genkey -alias my-cert -keyalg RSA -ext EKU=&quot;codeSigning&quot; -validity 365 -keypass K3yP@ss -storepass St0reP@ss -keystore my_signing_profile.jks</code></p>
+<p>Keytool is a standard Java utility. These options can be altered as necessary. Run <code>keytool -help</code> for more information.</p>
+<p>Next, we need to create the xml file to store our signing profile settings. This must have the same name as the keystore file, and must be a peer to it, so create a file named my_signing_profile.xml with the following contents:</p>
+<pre><code class="xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;
+&lt;!DOCTYPE properties SYSTEM &quot;http://java.sun.com/dtd/properties.dtd&quot;&gt;
+&lt;properties&gt;
+  &lt;comment&gt;Code Signing Properties&lt;/comment&gt;
+  &lt;entry key=&quot;niagara.signing.keypass.my-cert&quot;&gt;K3yP@ss&lt;/entry&gt;
+  &lt;entry key=&quot;niagara.signing.storepass&quot;&gt;St0reP@ss&lt;/entry&gt;
+  &lt;entry key=&quot;niagara.signing.profileType&quot;&gt;com.tridium.signing.RestrictedSigningProfile&lt;/entry&gt;
+&lt;/properties&gt;
+</code></pre>
+<p>This file stores the key password for the signing key we just generated, and the keystore password for the keystore we created. It also sets the signing profile to the <code>RestrictedSigningProfile</code>. The default signing profile is the <code>LocalSigningProfile</code>, which will automatically regenerate a generic certificate when the existing one gets close to expiration. This is useful if you are using generic self-signed certificates, but since we are using custom certificates, we do not want it to be automatically regenerated.</p>
+<p>The file names, cert alias, storepass, and keypass may all be changed from this example. Be sure that the xml and jks files have the same name and are in the same directory, and the alias and passwords are updated in all commands as well as in the xml file. Some special characters in the passwords require additional quoting and escaping in commands and xml. To avoid this you can refrain from using <code>$</code>, <code>&amp;</code>, <code>\</code>, <code>:</code>, <code>'</code>, <code>&quot;</code>, <code>&lt;</code>, and <code>&gt;</code> in the passwords.</p>
+<p>For this new signing profile to take effect, we need to set the <code>niagara.signing.profile</code> system property to the full path of the profile&rsquo;s xml file. We can do this either by passing a system property argument to gradle commands from the command line</p>
+<p><code>gradlew jar -Pniagara.signing.profile=/path/to/my_signing_profile.xml</code></p>
+<p>Or you can add it to your gradle.properties file at <code>USER_HOME/.gradle/gradle.properties</code>. Note: It may be necessary to restart the Gradle daemon for gradle.properties changes to take effect. The daemon can be restarted by running <code>gradlew --stop</code></p>
+<p><code>niagara.signing.profile=/path/to/my_signing_profile.xml</code></p>
+<p>If you specify the path using backslashes, be sure to escape them with double backslashes (<code>C:\\path\\to\\my_signing_profile.xml</code>)</p>
+<h1>Specifying Certificate Alias</h1>
+<p>By default, modules will be signed using the certificate in your signing profile with the alias <code>Niagara4Modules</code>. Since we used a different alias for our certificate, we will have to specify that alias in our build environment. The alias can be specified globally by adding the following block to your <code>NIAGARA_USER_HOME/build.gradle</code> file.</p>
+<pre><code>...
+subprojects { Project p -&gt;
+  p.pluginManager.withPlugin('com.tridium.niagara-module') {
+    p.niagaraModule {
+      certAlias = &quot;my-cert&quot;
+    }
+  }
+}
+...
+</code></pre>
+<p>This should be sufficient in most cases, but if you discover you need to sign certain modules with a different certificate, you can specify the alias on a module specific basis by adding the following to your module&rsquo;s gradle file.</p>
+<pre><code>...
+niagaraModule {
+  moduleName = &quot;module&quot;
+  preferredSymbol = &quot;mod&quot;  
+  runtimeProfile = &quot;rt&quot;
+  certAlias = &quot;my-cert&quot;
+  ...
+}
+...
+</code></pre>
+<p>If you find you need to sign any modules with multiple certificates, you can specify the certAlias property in either of these locations with a comma separated list.</p>
+<p><code>certAlias = &quot;my-cert,my-other-cert&quot;</code></p>
+<h1>Timestamping</h1>
+<p>Timestamping provides proof that a signature was created at a particular time. This allows us to be sure that a module was signed while the signing certificate was within its validity period. Without timestamping, a signed module cannot be successfully validated after the signing certificate has expired, so we recommend timestamping all modules that will be released for use in production environments.</p>
+<p>To enable timestamping, add the following to your signing profile</p>
+<pre><code class="xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;
+&lt;!DOCTYPE properties SYSTEM &quot;http://java.sun.com/dtd/properties.dtd&quot;&gt;
+&lt;properties&gt;
+  &lt;comment&gt;Code Signing Properties&lt;/comment&gt;
+  &lt;entry key=&quot;niagara.signing.keypass.my-cert&quot;&gt;K3yP@ss&lt;/entry&gt;
+  &lt;entry key=&quot;niagara.signing.storepass&quot;&gt;St0reP@ss&lt;/entry&gt;
+  &lt;entry key=&quot;niagara.signing.profileType&quot;&gt;com.tridium.signing.RestrictedSigningProfile&lt;/entry&gt;
+  
+  &lt;!--  The lines below will enable timestamping --&gt;
+  &lt;entry key=&quot;niagara.signing.standardtsa&quot;&gt;
+    http://timestamp.digicert.com
+  &lt;/entry&gt;
+&lt;/properties&gt;
+</code></pre>
+<p>The <code>niagara.signing.standardtsa</code> property can be set to any publicly available RFC 3161 compliant SHA-256 time stamp authority server. The DigiCert TSA has worked well for us, so there should be no reason to change this unless the server goes down or there is a connectivity problem from your network.</p>
+<p>Enabling timestamping will require an internet connection when building modules, but the signature and timestamp can be verified in Niagara even when running offline.</p>
+<h1>Establishing Trust</h1>
+<p>When we eventually require code signing for all third party modules, the certificate that a module is signed with must be trusted for it to run in a Niagara installation. There are a few ways this can be accomplished. The first is to purchase a signed certificate from a trusted certificate authority. This is the easiest method because the certificate will automatically be trusted by all Niagara installations, so there is no need to install additional certificates when installing the signed module. This is also the most expensive method since a new certificate must be purchased each time it expires. If this cost is prohibitive, one of the following alternatives can be used.</p>
+<p>The second option is to use a certificate that is signed by an internal certificate authority, then install the CA certificate into the user trust store of all Niagara installations where the module will be installed. Multiple certificates can be signed by the same internal CA, and any Niagara installation with the CA certificate installed will trust any module signed with any certificate issued by the CA. To import the internal CA certificate into your Niagara user trust store, you must first obtain the CA certificate in PEM format. If it is not available in PEM format, it can be converted using OpenSSL or a similar tool. You can then import the certificate using Niagara&rsquo;s Certificate Management.</p>
+<p>The third option is to sign modules with a self-signed certificate and install that certificate into the user trust store of any Niagara installation where the module will be installed. This is the least scalable approach, but can be useful for small scale operations or during development. Self-signed certificates are not allowed when the module verification mode is set to &ldquo;high&rdquo;, which will be the default in a future version, so running modules signed with a self-signed certificate will require the module verification mode to be set back to &ldquo;medium&rdquo; in the future. To import the certificate into your Niagara user trust store, you will have to first export it from your keystore.</p>
+<p><code>keytool -exportcert -alias my-cert -keypass K3yP@ss -storepass St0reP@ss -keystore my_signing_profile.jks -rfc -file my-cert.pem</code></p>
+<p>You can then import the certificate using Niagara&rsquo;s Certificate Management. There is also a provisioning job available to <a href="module://docProvisioning/doc/InstallCertificateProvisioningN4-B880B416.html">install a certificate</a> into the user trust store of multiple hosts at once to make things easier for larger installations.</p>
+<h1>Using Signed Certificates</h1>
+<p>The first two approaches described above will require you to get your certificate signed by a CA and import it back into your keystore. To do this, you first need to generate a certificate signing request with the following command</p>
+<p><code>keytool -certreq -alias my-cert -ext EKU=&quot;codeSigning&quot; -keypass K3yP@ss -storepass St0reP@ss -keystore my_signing_profile.jks -file my-cert.csr</code></p>
+<p>Then you should take the <code>my-cert.csr</code> file and send it to your CA to be signed, and they will send you back the signed certificate, which you will import back into your keystore with the command</p>
+<p><code>keytool -importcert -file my-cert.cer -alias my-cert -keypass K3yP@ss -storepass St0reP@ss -keystore my_signing_profile.jks</code></p>
+<p>You may be prompted that the certificate is not trusted. Enter &ldquo;yes&rdquo; to install the reply anyway.</p>
+<p>Note that the signed certificate file&rsquo;s extension may differ depending on your CA. If you signed the certificate yourself using Workbench, the extension will be .pem. Your CA may send you multiple certificate files; you must use a PEM or PKCS encoded file with the full certificate chain. If your CA does not provide a file with the full certificate chain, you will have to construct one by concatenating the individual PEM files.</p>
+<h1>Key Management</h1>
+<p>It is important to properly manage your code signing keys and protect the keys you use for release because if your keys are exposed, someone could impersonate you by signing code with your signing key, defeating the purpose of code signing.</p>
+<p>We suggest having a separate signing certificate for signing release modules and storing that on a separate machine where all release builds will be done. Access to this machine and the signing certificate should be limited to a few trusted developers, and only modules that are intended to be released to customers or used in a production environment should be signed with this certificate.</p>
+<p>During development and testing, individual developers can use the default generic self-signed certificate and install it in the user trust store of Niagara test installations to establish a chain of trust as described above. Another option for development certificates is to have all developer certificates signed by an internal development CA, then that CA certificate can be installed in the user trust store of Niagara test installations organization wide. This allows developers to share modules for testing without having to install every developers certificate in their test environment.</p>
+<h1>Permissions Requiring Signing</h1>
+<p>There are currently two <a href="module://docDeveloper/doc/security/requestingPermissions.html">Niagara permission groups</a> Niagara permission groups that require signed modules due to their sensitivity. These are REFLECTION, and HSM_SIGNING. Any module requesting either of these permissions must be validly signed, and must be trusted by the Niagara installation in which it is installed as described in the <code>Establishing Trust</code> section above. Any module requesting either of these permissions that is not signed and trusted will cause the Station or Workbench to halt when the module is loaded.</p>
+
+<script type='text/javascript'>window.niagara.docDevUtil.highlightCode();</script>
+
+<!-- Auto-generated Footer NavBar --><p class="navbar">  <a href="/doc/index.html" class="navbar">Index</a> |  <a href="/doc/security/csrfProtection.html" class="navbar">Prev</a> |  Next</p>
+<!-- Auto-generated copyright note --><p class='copyright'></p>
+</body>
+</html>

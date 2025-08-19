@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<package module="basicDriver" runtimeProfile="rt" name="com.tridium.basicdriver.serial">
+<description/>
+<class packageName="com.tridium.basicdriver.serial" name="BSerialComm"><description>SerialComm is used to synchronize access to a&#xa; serial network and handles the synchronization of the serial&#xa; communication.</description></class>
+<class packageName="com.tridium.basicdriver.serial" name="BSerialNetwork"><description>BSerialNetwork is the base container for Serial Devices.</description></class>
+<class packageName="com.tridium.basicdriver.serial" name="SerialComm"><description>SerialComm is used to synchronize access to a&#xa; serial network and handles the synchronization of the serial&#xa; communication.</description></class>
+</package>
+</bajadoc>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<class module="rdbOracle" runtimeProfile="rt" qualifiedName="com.tridium.rdb.oracle.BOracleDatabase" name="BOracleDatabase" packageName="com.tridium.rdb.oracle" public="true">
+<description>
+BOracleDatabase models an Oracle relational database.
+</description>
+<tag name="@author">Mike Jarmy</tag>
+<tag name="@creation">24 Jul 03</tag>
+<tag name="@version">$Revision: 29$ $Date: 4/26/11 2:13:05 PM EDT$</tag>
+<tag name="@since">Baja 1.0</tag>
+<extends>
+<type class="javax.baja.rdb.BRdbms"/>
+</extends>
+<property name="port" flags="">
+<type class="int"/>
+<description>
+Slot for the &lt;code&gt;port&lt;/code&gt; property.&#xa; The port number on the computer that hosts the database.
+</description>
+<tag name="@see">#getPort</tag>
+<tag name="@see">#setPort</tag>
+</property>
+
+<property name="serviceName" flags="">
+<type class="java.lang.String"/>
+<description>
+Slot for the &lt;code&gt;serviceName&lt;/code&gt; property.&#xa; The service name (also known as the &#x27;SID&#x27;) of the database.
+</description>
+<tag name="@see">#getServiceName</tag>
+<tag name="@see">#setServiceName</tag>
+</property>
+
+<property name="histories" flags="">
+<type class="com.tridium.rdb.oracle.history.BOracleHistoryDeviceExt"/>
+<description>
+Slot for the &lt;code&gt;histories&lt;/code&gt; property.&#xa; Collected historical data
+</description>
+<tag name="@see">#getHistories</tag>
+<tag name="@see">#setHistories</tag>
+</property>
+
+<property name="connectionPool" flags="h">
+<type class="com.tridium.rdb.oracle.BOracleConnectionPool"/>
+<description>
+Slot for the &lt;code&gt;connectionPool&lt;/code&gt; property.&#xa; Connection Pool
+</description>
+<tag name="@see">#getConnectionPool</tag>
+<tag name="@see">#setConnectionPool</tag>
+</property>
+
+</class>
+</bajadoc>

@@ -1,0 +1,640 @@
+<!-- Htmldoc has been run -->
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<link rel='stylesheet' href='module://docDeveloper/rc/sunlight.default.css'>
+<!-- Auto-generated style sheet link --><link rel='StyleSheet' href='module://bajaui/doc/style.css' type='text/css' />
+<!-- Auto-generated js link for Activity Monitoring --><script type='text/javascript' src='module://web/rc/util/activityMonitor.js'></script>
+<script type='text/javascript'>window.addEventListener('load', activityMonitor.start);</script>
+</head>
+<body>
+<!-- Auto-generated Header NavBar --><p class="navbar">  <a href="/doc/index.html" class="navbar">Index</a> |  <a href="/doc/lonml.html" class="navbar">Prev</a> |  <a href="/doc/js/buildingJS.html" class="navbar">Next</a></p>
+
+<script type='text/javascript' src='module://docDeveloper/rc/sunlight-min.js'></script>
+<script type='text/javascript' src='module://docDeveloper/rc/sunlight.java-min.js'></script>
+<script type='text/javascript' src='module://docDeveloper/rc/sunlight.javascript-min.js'></script>
+<script type='text/javascript' src='module://docDeveloper/rc/sunlight.xml-min.js'></script>
+<script type='text/javascript' src='module://docDeveloper/rc/sunlight.css-min.js'></script>
+<script type='text/javascript' src='module://docDeveloper/rc/niagara-sunlight-support.js'></script>
+
+<!---
+   @author     Tim Urenda
+   @creation   7 May 2015
+   @since      Niagara 4
+--->
+<h1>Build</h1>
+<h1>Contents</h1>
+<ul>
+  <li><a href="#overview">Overview</a></li>
+  <li><a href="#gradleConfiguration">Gradle Configuration</a></li>
+  <li><a href="#projectSetup">Project Setup</a>
+    <ul>
+      <li><a href="#projectConfigurationFiles">Project Configuration Files</a></li>
+      <li><a href="#sourceCodeLayout">Project Source Code Layout</a>
+        <ul>
+          <li><a href="#standaloneModuleProject">Single Module</a></li>
+          <li><a href="#multiModuleProject">Multi-project Module Set</a></li>
+        </ul>
+      </li>
+      <li><a href="#runningGradle">Running Gradle</a>
+        <ul>
+          <li><a href="#gradleTaskResolution">Gradle Task Resolution</a></li>
+          <li><a href="#commonGradleTasks">Common Gradle Tasks</a></li>
+        </ul>
+      </li>
+      <li><a href="#additionalGradleOptions">Additional Gradle Options</a>
+        <ul>
+          <li><a href="#externalDependencies">External Dependencies</a></li>
+        </ul>
+      </li>
+      <li><a href="#gradleIdeIntegration">Gradle IDE Integration</a></li>
+    </ul>
+  </li>
+  <li><a href="#gradleBuildScripts">Gradle Build Scripts</a>
+    <ul>
+      <li><a href="#gradleWrapper">Gradle Wrapper Script - gradlew.bat</a></li>
+      <li><a href="#buildScriptElements">Build Script Elements - build.gradle</a>
+        <ul>
+          <li><a href="#dependencyNotation">Gradle Dependency Notation</a></li>
+          <li><a href="#availableGradlePlugins">Available Gradle Plugins</a></li>
+          <li><a href="#convertXmlToGradle">Convert build.xml to build.gradle</a></li>
+          <li><a href="#mappingSummary">Mapping Summary</a></li>
+          <li><a href="#exampleConversion">Example Conversion</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><a href="#otherModuleFiles">Other Module Files</a>
+    <ul>
+      <li><a href="#moduleIncludeXml">module-include.xml</a></li>
+      <li><a href="#modulePermissions">module-permissions.xml</a></li>
+      <li><a href="#modulePalette">module.palette</a></li>
+      <li><a href="#moduleLexicon">module.lexicon</a></li>
+      <li><a href="#moduleTestIncludeXml">moduleTest-include.xml</a></li>
+    </ul>
+  </li>
+  <li><a href="#multiModuleProject">Multiple Module Project Set</a>
+    <ul>
+      <li><a href="#multiProjectBuild">Project Build</a></li>
+      <li><a href="#exampleGradleScripts">Example Gradle Scripts</a>
+        <ul>
+          <li><a href="#gradleBuildForTheProject">build.gradle (for the project)</a></li>
+          <li><a href="#vendorGradle">vendor.gradle</a></li>
+          <li><a href="#settingsGradle">settings.gradle</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><a href="#externalLibraries">External Library Dependencies</a>
+    <ul>
+      <li><a href="#externalSetup">Project Setup</a></li>
+    </ul>
+  </li>
+  <li><a href="#updatingFromNiagara">Updating from an Older Niagara Version</a>
+    <ul>
+      <li><a href="#updatingFromSingleProject">Updating from a single-project Gradle build to a multi-project Gradle build</a></li>
+      <li><a href="#updatingNiagaraReleases">Updating to reference a new Niagara release</a></li>
+      <li><a href="#newFileStructure">Updating to a new Gradle project layout</a></li>
+    </ul>
+  </li>
+</ul>
+<h1 id="overview">Overview</h1>
+<p>Niagara 4 contains many architecture and functionality improvements. One area Tridium is improving on is the Niagara system&rsquo;s support for standard software development tools. The intent is that there will be minimal changes required in your development environment to compile modules in Niagara 4, while providing a better and more standard user experience for our Java developer customers.</p>
+<p>One change being made is to incorporate Gradle into our build tool chain and migrate away from the proprietary build system used in Niagara AX. This should enable a more standard setup of development projects and provide more standard integration with Java IDEs (specifically Eclipse or IntelliJ).</p>
+<p>Additional information on Gradle can be found by following the links below. It is not expected that Niagara developers become experts in Gradle, but there is a lot of information available on the web, as well as several books available for those who wish to learn more.</p>
+<p><a href="http://www.gradle.org">Gradle home page</a><br />
+<a href="http://www.gradle.org/docs/current/userguide/userguide.html">Gradle user guide</a><br />
+<a href="http://www.gradle.org/docs/current/dsl/index.html">Gradle language reference</a></p>
+<h1 id="gradleConfiguration">Gradle Configuration</h1>
+<p>There is some configuration required to run Gradle to compile module source code, build a module jar file, and assemble a module javadoc jar file. The Niagara build system assumes a multi-project Gradle layout; a single set of common configurations will build any number of modules. A multi-project layout consists of one &ldquo;root project&rdquo; and any number of child projects, referred to as &ldquo;subprojects&rdquo;. In general, there is a one-to-one relationship between a Gradle subproject and a Niagara module.</p>
+<p>Each Gradle project (both root and subprojects) is defined in a Gradle build script. This file is typically called <code>build.gradle</code> for the root project, and <code>projectName.gradle</code> for subprojects. For Niagara modules, by convention, the project name is the module part name; so for the &ldquo;rt&rdquo; module part of the &ldquo;myModule&rdquo; module, the conventional Gradle project name is &ldquo;myModule-rt&rdquo;, and the associated Gradle build script is <code>myModule-rt.gradle</code>. The default Niagara build environment imposes the additional restriction that subprojects must live in a subfolder with the same name as the project. This means that <code>myModule/myModule-rt.gradle</code> will not be detected as a subproject; the correct path will be <code>myModule/myModule-rt/myModule-rt.gradle</code> For the sake of this document, references to <code>build.gradle</code> may refer to either the root project <code>build.gradle</code> or any subproject&rsquo;s build script, named as outlined above.</p>
+<p>The root project folder contains some additional files, besides the <code>build.gradle</code> script for the root build. <code>settings.gradle</code> configures the Gradle build itself, including what subproject(s) to include in a build and where to look for Gradle plugins. Build scripts should be executed with the <code>gradlew.bat</code> or <code>gradlew</code> script in the root project folder. The first time it is run it will download and install Gradle for you, so there is no installation required by the developer. It also sets up the build environment (Java classpath, etc.) for a Gradle project to use during execution.</p>
+<p>The <code>build.gradle</code> script contains the actual Domain Specific Language (DSL) code used by Gradle to run the module build task. It contains the same basic information as a build.xml file has for Niagara AX modules, like the module name, version, vendor, and dependencies. More details of the elements defined in the <code>build.gradle</code> and a mapping of build.xml elements to a <code>build.gradle</code> script are located in the <a href="#buildScriptElements">Build Script Elements</a> section below.</p>
+<p>The default build environment generated by the New Module Wizard or New Driver Wizard uses the value of <code>%niagara_user_home%</code>, typically <code>C:\Users\USERNAME\Niagara4.X\BRAND</code>, as the default Gradle project root.</p>
+<p>Note: Certain network configurations may require setting proxy information in the <code>gradle.properties</code> file in the user&rsquo;s home folder. More information on how this is configured can be found on the <a href="http://www.gradle.org/docs/current/userguide/build_environment.html#sec:accessing_the_web_via_a_proxy">Gradle web site</a>.</p>
+<h1 id="projectSetup">Project Setup</h1>
+<h2 id="projectConfigurationFiles">Project Configuration Files</h2>
+<p>In addition to the <code>gradlew.bat</code> and <code>build.gradle</code> files, a <code>module-include.xml</code> file is required, and the <code>module.palette</code> and <code>module.lexicon</code> files are optional. If you have test classes for your module, a <code>moduleTest-include.xml</code> is needed. The contents of these files are described in a later section of this document. Note that the Niagara AX <code>build.xml</code> file is no longer needed to build Niagara 4 modules.</p>
+<h2 id="sourceCodeLayout">Project Source Code Layout</h2>
+<p>Gradle locates source code through a configuration called sourceSets. The default source set configuration for Niagara projects is for the source code to be in a folder called <code>src</code> and for test source code to be in <code>srcTest</code>. This folder structure is used during compile to allow Gradle to locate source code and during module jar creation to enable Gradle to locate any files to include in the module. See the build script for examples of include files for main and test modules - the from(&hellip;) syntax. More details on setting up tests can be found in the <a href="test.html">TestNG Support in Niagara 4</a> document.</p>
+<h3 id="standaloneModuleProject">Single Module</h3>
+<p><code>\&lt;module name&gt; - Subproject directory</code><br />
+<code>|- &lt;module name&gt;.gradle - Gradle script file</code><br />
+<code>|- module.lexicon - Default lexicon file</code><br />
+<code>|- module.palette - Defines Palette information for the module</code><br />
+<code>|- module-include.xml - Declares Types, Defs, etc. for the module</code><br />
+<code>|- moduleTest-include.xml - Declares Types, Defs, etc. for the test module</code><br />
+<code>|- module-permissions.xml - Declares permissions for the module</code><br />
+<code>|- src\ - Folder containing module packages, source files, and resource files</code><br />
+<code>|- srcTest\ - Folder containing test packages, source files, and resource files</code></p>
+<h3 id="multiModuleProject">Multi-project Module Set</h3>
+<p><code>\&lt;some folder name&gt; - Top level directory</code><br />
+<code>|- build.gradle - Root Project Gradle script file</code><br />
+<code>|- vendor.gradle - Define the group (vendorName) and version here - they will be used in all modules</code><br />
+<code>|- settings.gradle - Gradle script containing the names of all modules or folders containing modules</code><br />
+<code>|- &lt;module 1 name&gt;\ - Folder containing Module 1</code><br />
+<code>| |- &lt;module 1 name&gt;-rt\ - Folder containing Module 1's rt part</code><br />
+<code>| | |- &lt;module 1 name&gt;-rt.gradle - Module 1 rt part Gradle script file</code><br />
+<code>| | |- module.lexicon - Default lexicon file for module 1</code><br />
+<code>| | |- module.palette - Defines Palette information for module 1</code><br />
+<code>| | |- module-include.xml - Declares Types, Defs, etc. for module 1</code><br />
+<code>| | |- module-permissions.xml - Declares permissions for module 1</code><br />
+<code>| | |- moduleTest-include.xml - Declares Types, Defs, etc. for test module 1</code><br />
+<code>| | |- src\ - Folder containing module 1 rt packages, source files, and resource files</code><br />
+<code>| | |- srcTest\ - Folder containing test 1 packages, source files, and resource files</code><br />
+<code>| |- &lt;module 1 name&gt;-wb\ - Folder containing Module 1's wb part</code><br />
+<code>| | |- &lt;module 1 name&gt;-wb.gradle - Module 1 wb part Gradle script file</code><br />
+<code>| | |- module.lexicon - Default lexicon file for module 1</code><br />
+<code>| | |- module.palette - Defines Palette information for module 1</code><br />
+<code>| | |- module-include.xml - Declares Types, Defs, etc. for module 1</code><br />
+<code>| | |- module-permissions.xml - Declares permissions for module 1</code><br />
+<code>| | |- moduleTest-include.xml - Declares Types, Defs, etc. for test module 1</code><br />
+<code>| | |- src\ - Folder containing module 1 wb packages, source files, and resource files</code><br />
+<code>| | |- srcTest\ - Folder containing test 1 packages, source files, and resource files</code><br />
+<code>|- &lt;module 2 name&gt;\ - Folder containing Module 2</code><br />
+<code>| |- &lt;module 2 name&gt;-rt\ - Folder containing Module 2's rt part</code><br />
+<code>| | |- &lt;module 2 name&gt;-rt.gradle - Module 2 Gradle script file</code><br />
+<code>...</code></p>
+<h2 id="runningGradle">Running Gradle</h2>
+<h3 id="gradleTaskResolution">Gradle Task Resolution</h3>
+<p>Part of the reason for using Gradle is that it includes a DSL (Domain Specific Language) for building Java projects. A small amount of script configuration results in a powerful set of tasks for compiling, assembling, testing, and publishing software. When you run <code>gradlew &lt;taskName&gt;</code>, Gradle will apply that task to all projects that declare that task. For example, <code>gradlew clean</code> will clean all modules in a multi-project configuration. If you want to execute a task against a specific project, use the <code>gradlew :path:to:project:&lt;taskName&gt;</code> syntax. If your multi-project module set is organized as described above, you can run Gradle tasks for a single module using <code>gradlew :&lt;moduleName&gt;:&lt;taskName&gt;</code>. For example, to clean the <code>componentLinks</code> module in the developer examples under the dev folder, run <code>gradlew :componentLinks:clean</code>. When you execute <code>gradlew</code> for the first time, it will download the Gradle framework required to complete task execution. This will take a few moments, but will only be needed once.</p>
+<p>Note that all <code>gradlew</code> commands must be run from the root project directory.</p>
+<h3 id="commonGradleTasks">Common Gradle Tasks</h3>
+<p><code>gradlew tasks</code> - List the Gradle tasks available for execution<br />
+<code>gradlew jar</code> - Compile module source code, assemble the module jar, and copy it to the installation location<br />
+<code>gradlew javadocJar</code> - Generate javadoc files and assemble them into a jar file<br />
+<code>gradlew moduleTestJar</code> - Compile, jar, and install test module code<br />
+<code>gradlew clean</code> - Clean compiled artifacts from the module folder<br />
+<code>gradlew :&lt;moduleName&gt;:jar</code> - Compile, jar, and install a single <moduleName><br />
+<code>gradlew :&lt;moduleName&gt;:slotomatic</code> - Run <a href="module://docDeveloper/doc/slot-o-matic.html">slot-o-matic</a> on a single <moduleName></p>
+<h2 id="additionalGradleOptions">Additional Gradle Options</h2>
+<h3 id="externalDependencies">External Dependencies</h3>
+<p>In Niagara AX, if you had an external dependency on a third-party jar (like Apache commons-pool) and choose not to convert it to a module, then you included it in the extdirectory of your module source and <code>build.jar</code> would take care of including it in your generated module. This process is typically called creating an &ldquo;uberjar&rdquo; or &ldquo;fatjar&rdquo;.</p>
+<p>In Niagara 4, using Gradle we take a slightly different approach. You declare all your external dependencies in your Gradle script using a special uberjar dependency configuration. Any dependencies declared against the uberjar configuration will be automatically included in the generated module. Also, in Niagara 4 we are moving towards pulling external dependencies from a central repository. Gradle includes support for the central Maven repository, which is a commonly used repository for software artifacts. Gradle will download the dependency automatically from the central Maven repository and include it in the generated module. The Gradle build scripts will no longer look for dependencies in the ext directory of your module.</p>
+<p>NOTE: Internet connectivity is required for accessing the central Maven repository.</p>
+<h2 id="gradleIdeIntegration">Gradle IDE Integration</h2>
+<p>Gradle projects can be automatically imported into both IntelliJ and Eclipse. Simply open your project&rsquo;s <code>build.gradle</code> with either and it will import your project automatically.</p>
+<p>NOTE: Previous versions of Niagara used the <code>gradlew idea</code> and <code>gradlew eclipse</code> commands, which are now deprecated. See <a href="#newFileStructure">Updating to a new Gradle Project Layout</a> if you are using a project layout from Niagara 4.4 or earlier.</p>
+<h1 id="gradleBuildScripts">Gradle Build Scripts</h1>
+<p>The Gradle script files contain elements similar to those in the Niagara AX build.xml file, configured for Gradle.</p>
+<h2 id="gradleWrapper">Gradle Wrapper Script - gradlew.bat/gradlew</h2>
+<p>A gradle wrapper file is available in the bin folder of the Niagara installation. It sets up the build environment for compiling Niagara modules, including Java class paths and Gradle configuration settings. The first time it is used to compile a module, it will download the Gradle runtime libraries and any external dependencies needed to compile. It should be used every time modules are compiled, as it enables a Gradle daemon to improve compile efficiency.</p>
+<p>Additional information about the Gradle wrapper is available on the <a href="http://www.gradle.org/docs/current/userguide/gradle_wrapper.html">Gradle web site</a>. More advanced users may choose to modify the wrapper script as needed, but it is likely that this will not be necessary.</p>
+<h2 id="buildScriptElements">Build Script Elements - build.gradle</h2>
+<p>Several Gradle properties must be declared in the appropriate script file in order for the module to compile, jar, and test correctly. The examples shown later in this document and the source examples in the <code>dev</code> folder contain the commonly used properties that will need to be defined for each module. Use them as templates if you are not using the New Module Wizard. There are other elements in these examples that should be left as they are; these are noted by comments in the Gradle scripts. Some common elements used in Gradle build scripts are described below.</p>
+<p><code>plugins {}</code> - Configures the plugins used by your project. Several plugins are available as part of your Niagara 4 environment, in addition to the many plugins available on the Gradle plugin portal. <code>ext {}</code> - This namespace is used to declare extra properties within the project.<br />
+<code>buildscript {}</code> - Configures the classpath used by the build script for this project.<br />
+<code>repositories {}</code> - Gradle uses these to resolve and download dependency artifacts. The default configurations for Niagara 4 projects uses Maven and local flat file repositories for providing dependencies.<br />
+<code>dependencies {}</code> - Specific artifacts required by particular phases of the build sequence (e.g. compile, test, etc.).<br />
+<code>jar {}</code> - Enables the jar task to locate additional files to include in the jar file.<br />
+apply - Include shared Gradle code into the current project.<br />
+<code>sourceSets {}</code> - Configurations for source file locations.<br />
+<code>niagaraModule {}</code> - Provided by the niagara-module plugin to enable construction of a Niagara 4 compliant jar file.<br />
+<code>moduleTestJar {}</code> - Provided by the niagara-module plugin to enable construction of a Niagara 4 compliant test jar file.</p>
+<p>NOTE: The examples in the dev folder contain configurations for both project types. You only need to configure one of these (stand-alone or multi-project).</p>
+<h3 id="dependencyNotation">Gradle Dependency Notation</h3>
+<p>Your modules will generally have a dependency on one or more Niagara 4 modules. These dependency declarations are declared in the module build Gradle file. The first element in the dependency declaration is the configuration name. The standard Gradle configuration for compiling Java code is <code>compile</code>. A second configuration used for test classes in Niagara 4 is <code>niagaraModuleTestCompile</code>. The second element in the dependency declaration is the dependency notation. The notation used in the example modules for external dependencies uses the String notation format. The notation contains the group (vendorName), name (module), and version, each separated by a colon (:). So the notation for declaring a dependency on the baja.jar module is <code>&quot;Tridium:baja:4.0&quot;</code>.</p>
+<p>One advantage of using Gradle is that it does transitive dependency resolution automatically. This means that you only need to declare direct dependencies on modules or external libraries that your code directly references. If these direct dependencies have their own compile-time dependencies (i.e. transitive dependencies), Gradle will resolve these automatically.</p>
+<p>Other notation formats are possible. See the <a href="http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html">Gradle documentation</a> for additional information on dependency management.</p>
+<h3 id="availableGradlePlugins">Available Gradle Plugins</h3>
+<p>In addition to the default Gradle plugins, some Niagara-specific plugins are available. The default <code>settings.gradle</code> configures your build to make these plugins available:</p>
+<pre><code>pluginManagement {
+  apply from: 'environment.gradle'
+
+  resolutionStrategy {
+    eachPlugin {
+      if (requested.id.namespace == 'com.tridium') {
+        useModule('com.tridium.tools:niagara-plugins:4.1.5')
+      }
+    }
+  }
+  repositories {
+    maven {
+      url &quot;${gradle.ext.niagara_home}/etc/m2/repository&quot;
+    }
+    gradlePluginPortal()
+  }
+}
+</code></pre>
+<p>The following plugins are available:</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+  <tr>
+    <td>com.tridium.niagara-module</td>
+    <td>
+      The basic Niagara module plugin, which configures Niagara-specific Gradle tasks.
+      This plugin is applied automatically when using the default build environment.
+    </td>
+  </tr>
+  <tr>
+    <td>com.tridium.niagara-grunt</td>
+    <td>
+      Grunt/Javascript tasks for Gradle. See <a href="js/buildingJS.html">Building Javascript</a>
+      for more details
+    </td>
+  </tr>
+</tbody>
+</table>
+<h3 id="convertXmlToGradle">Convert Niagara AX build.xml to Niagara 4 build.gradle</h3>
+<p>In the Niagara AX Developer Guide, the section on Build provides an overview of the elements available for inclusion in the <code>build.xml</code> file. This includes a definition of XML element and attributes that can be used in <code>build.xml</code>. There are four XML elements described in the documentation: module (the root element), dependency, package, and resources. Most of the element and attribute mappings from <code>build.xml</code> to the Gradle script are straightforward. Pay particular attention to the dependency declarations. Gradle contains a more sophisticated approach to dependency resolution described above, and has a standard way of declaring and resolving dependencies that has been adopted in Niagara 4.</p>
+<h3 id="mappingSummary">Mapping Summary</h3>
+<p>The table below contains a mapping of common elements used in the <code>build.xml</code> to declarations in a corresponding Gradle script.</p>
+<table>
+    <thead>
+        <tr>
+            <th>build.xml</th>
+            <th>Gradle Script</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <strong>Root &lt;module&gt; Attributes</strong>
+            </td>
+            <td>
+                <strong>ext or niagaraModule Elements</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>name = "foo"</td>
+            <td>ext { name = "foo" }</td>
+        </tr>
+        <tr>
+            <td>vendor = "X"</td>
+            <td>ext { project.group = "X" }</td>
+        </tr>
+        <tr>
+            <td>vendorVersion = "1.5.0"</td>
+            <td>ext { project.version = "1.5.0" }</td>
+        </tr>
+        <tr>
+            <td>description = "X foo"</td>
+            <td>ext { project.description = "X foo" }</td>
+        </tr>
+        <tr>
+            <td>preferredSymbol = "x"</td>
+            <td>niagaraModule { preferredSymbol = "x" }</td>
+        </tr>
+        <tr>
+            <td>bajaVersion = "0"</td>
+            <td>niagaraModule { bajaVersion = "0" } (optional)</td>
+        </tr>
+        <tr>
+            <td>
+                <strong>&lt;dependency&gt; Tag</strong>
+            </td>
+            <td>
+                <strong>dependencies Elements</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>name="bar" vendor="X" vendorVersion="4.0"</td>
+            <td>dependencies { compile "X:bar:4.0" }</td>
+        </tr>
+        <tr>
+            <td>
+                <strong>&lt;resources&gt; Tag</strong>
+            </td>
+            <td>
+                <strong>jar Elements</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>name="/com/example/icons/*.png"</td>
+            <td>jar { from("src") { include "/com/example/icons/*.png" } }</td>
+        </tr>
+        <tr>
+            <td>
+                <strong>&lt;dependency&gt; Tag for Test</strong>
+            </td>
+            <td>
+                <strong>dependencies Elements</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>name="baz" vendor="X" vendorVersion="4.0" test="true"</td>
+            <td>dependencies { niagaraModuleTestCompile "X:baz:4.0" }</td>
+        </tr>
+        <tr>
+            <td>
+                <strong>&lt;resources&gt; Tag for Test</strong>
+            </td>
+            <td>
+                <strong>moduleTestJar Elements</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>name="com/example/test/*.bog" test="true"</td>
+            <td>moduleTestJar { from("srcTest") { include "com/example/test/*.bog" } }</td>
+        </tr>
+    </tbody>
+</table>
+<h3 id="exampleConversion">Example Conversion</h3>
+<h4>build.xml</h4>
+<pre><code class="sunlight-highlight-xml">&lt;module 
+  name = &quot;componentLinks&quot; 
+  bajaVersion = &quot;0&quot; 
+  preferredSymbol = &quot;cl&quot; 
+  description = &quot;Example of checking and creating Links programmatically&quot; 
+  vendor = &quot;Tridium&quot; 
+&gt;  
+  &lt;dependency name=&quot;baja&quot; vendor=&quot;Tridium&quot; vendorVersion=&quot;4.0&quot; /&gt; 
+  &lt;dependency name=&quot;kitControl&quot; vendor=&quot;Tridium&quot; vendorVersion=&quot;4.0&quot; /&gt; 
+  &lt;dependency name=&quot;control&quot; vendor=&quot;Tridium&quot; vendorVersion=&quot;4.0&quot; /&gt; 
+  &lt;dependency name=&quot;bajaui&quot; vendor=&quot;Tridium&quot; vendorVersion=&quot;4.0&quot; test=&quot;true&quot; /&gt;
+
+  &lt;package name=&quot;com.examples.componentLinks&quot; /&gt;
+
+  &lt;resources name=&quot;com/examples/icons/*.png&quot; /&gt; 
+  &lt;resources name=&quot;com/examples/test/bogs/*.bog&quot; test=&quot;true&quot; /&gt; 
+&lt;/module&gt;
+</code></pre>
+<p>NOTE: The module version is retrieved from the devkit.properties file</p>
+<h4>componentLinks-rt.gradle</h4>
+<pre><code class="sunlight-highlight-java">ext {
+  // Declare module name and project properties 
+  name = &quot;componentLinks&quot; 
+  description = &quot;Example of checking and creating Links programmatically&quot; 
+}
+
+// Declare niagaraModule properties 
+niagaraModule { 
+  preferredSymbol = &quot;cl&quot; 
+  // The runtime profile indicates the minimum Java runtime support required for this module jar 
+  runtimeProfile = &quot;rt&quot; 
+  // The moduleName is registered with the Niagara runtime engine. 
+  // In Niagara 4, it is possible for a module to have multiple jar files for separate runtimeProfile values. 
+  moduleName = &quot;componentLinks&quot; 
+}
+
+// Declare compile and test dependencies 
+dependencies { 
+  compile &quot;Tridium:baja:4.0.0&quot; 
+  compile &quot;Tridium:kitControl-rt:4.0.0&quot; 
+  compile &quot;Tridium:control-rt:4.0.0&quot;
+
+  niagaraModuleTestCompile &quot;Tridium:bajaui-wb:4.0.0&quot;
+}
+
+// Include additional files in module jar 
+jar { 
+  from(&quot;src&quot;) { 
+    include &quot;com/examples/icons/*.png&quot;
+  }
+}
+
+// Include additional files in the test jar 
+moduleTestJar { 
+  from(&quot;srcTest&quot;) {
+    include &quot;com/examples/test/bogs/*.bog&quot;
+  } 
+}
+</code></pre>
+<h1 id="otherModuleFiles">Other Module Files</h1>
+<h2 id="moduleIncludeXml">module-include.xml</h2>
+<p>This file is placed directly under the module&rsquo;s root directory. If it is declared, then the build tools automatically include it in the module&rsquo;s manifest as <code>META-INF/module.xml</code>. Its primary purpose is to allow developers to declare <code>def</code>, <code>type</code>, and <code>lexicon</code> elements.</p>
+<h2 id="modulePermissions">module-permissions.xml</h2>
+<p>This file contains any <a href="module://docDeveloper/doc/security/requestingPermissions.html">permissions</a> your module requests.</p>
+<h2 id="modulePalette">module.palette</h2>
+<p>The <code>module.palette</code> file is an optional file that is placed directly under the module&rsquo;s root directory. If included it is automatically inserted into the module jar file, and accessible in the module as <code>/module.palette</code>. The <code>module.palette</code> file should contain the standard palette of public components provided by the module. The format of the file is the same as a standard .bog file.</p>
+<h2 id="moduleLexicon">module.lexicon</h2>
+<p>The <code>module.lexicon</code> file is an optional file that is placed directly under the module&rsquo;s root directory. If included it is automatically inserted into the module jar file. The lexicon file defines the name/value pairs accessed via the <a href="module://docDeveloper/doc/baja-rt/javax/baja/util/Lexicon.bajadoc">Lexicon API</a>.</p>
+<h2 id="moduleTestIncludeXml">moduleTest-include.xml</h2>
+<p>Put any Niagara <code>def</code>, <code>type</code>, and <code>lexicon</code> elements used in your test classes in this file.</p>
+<h1 id="multiModuleProject">Multiple Module Project</h1>
+<h2 id="exampleGradleScripts">Example Gradle Scripts</h2>
+<h3 id="gradleBuildForTheProject">Root project build.gradle</h3>
+<pre><code class="sunlight-highlight-java">plugins {
+  id 'com.tridium.niagara-signing'
+  id 'com.tridium.niagara' apply false
+  id 'com.tridium.niagara-module' apply false
+  id 'com.tridium.niagara-rjs' apply false
+}
+
+import com.tridium.gradle.plugins.niagara.task.RunNiagaraTestTask
+
+def getGradleProperty(String propName) {
+  if (gradle.hasProperty(propName)) {
+    gradle.getProperty(propName)
+  } else {
+    // Get system property, or, failing that, fall back to environment variable
+    // This allows setting, e.g., -Pniagara_home=blah
+    System.getProperty(propName) ?: System.getenv(propName)
+  }
+}
+
+ext.niagara_home = getGradleProperty('niagara_home')
+ext.niagara_dev_home = getGradleProperty('niagara_dev_home')
+ext.niagara_user_home = getGradleProperty('niagara_user_home')
+
+gradle.beforeProject { p -&gt;
+  configure(p) {
+    def vendorSettings = file(&quot;${rootDir}/vendor.gradle&quot;)
+    if (vendorSettings.exists()) {
+      apply from: vendorSettings
+    }
+    apply from: &quot;${rootDir}/gradle/niagara.gradle&quot;
+    tasks.withType(RunNiagaraTestTask) { RunNiagaraTestTask task -&gt;
+      task.groups = []
+    }
+  }
+}
+</code></pre>
+<h3 id="vendorGradle">vendor.gradle</h3>
+<pre><code class="sunlight-highlight-java">// Vendor name applied to all modules
+group = &quot;Tridium&quot;
+// Major, minor, and build version
+def moduleVersion = &quot;5.0.1&quot;
+// Patch version can be declared 
+// For example, to patch envCtrlDriver module as 5.0.1.1 
+// moduleVersionPatch.'envCtrlDriver' = &quot;.1&quot;
+def moduleVersionPatch = [:] 
+// Final version property applied to all modules 
+version = &quot;${moduleVersion}${moduleVersionPatch.get(project.name, '')}&quot;
+</code></pre>
+<h3 id="environmentGradle">environment.gradle</h3>
+<pre><code class="sunlight-highlight-java">/* Environment Configuration File */
+
+// Change niagara_home and niagara_user_home as needed to point to the
+// correct path to your desired Niagara install and its associated
+// user home
+gradle.ext.niagara_dev_home = &quot;C:/Users/user/Niagara4.9/brand&quot;
+gradle.ext.niagara_home = &quot;C:/niagara/Niagara-4.9.0.110&quot;
+gradle.ext.niagara_user_home = &quot;C:/Users/user/Niagara4.9/brand&quot;
+</code></pre>
+<h3 id="settingsGradle">settings.gradle</h3>
+<pre><code class="sunlight-highlight-java">import groovy.io.FileVisitResult
+import groovy.io.FileType
+
+pluginManagement {
+  apply from: 'environment.gradle'
+
+  resolutionStrategy {
+    eachPlugin {
+      if (requested.id.namespace == 'com.tridium') {
+        useModule('com.tridium.tools:niagara-plugins:4.1.5')
+      }
+    }
+  }
+  repositories {
+    maven {
+      url &quot;${gradle.ext.niagara_home}/etc/m2/repository&quot;
+    }
+    gradlePluginPortal()
+  }
+}
+
+def discoveredProjects = [:] as Map&lt;String, File&gt;
+
+ext {
+  // CONFIGURE your sub-project folders here.
+  // This will include ALL sub-folders as sub-projects.
+  niagaraRoots = ['.']
+  // To explicitly define sub-project folders, name them in the array like this
+  //niagaraRoots = ['componentLinks', 'envCtrlDriver']
+
+  // CONFIGURE any directories to exclude from search for nested sub-projects
+  excludeDirs = ['.hg', 'build', 'out', 'src', 'srcTest']
+}
+
+// OR set the 'userRepos' gradle property.
+//
+if (hasProperty('userRepos')) {
+  settings.ext.niagaraRoots += userRepos.split(&quot;,&quot;).collect()
+}
+
+// my-settings.gradle.
+//
+def mySettings = file('my-settings.gradle')
+if (mySettings.exists()) {
+  apply from: mySettings
+}
+
+def environment = file('environment.gradle')
+if (environment.exists()) {
+  apply from: environment
+}
+
+// DO NOT MODIFY the niagaraRoots configuration
+niagaraRoots.collect({ file(it) }).findAll({ it.exists() }).each { File projectRoot -&gt;
+  projectRoot.traverse(
+    type: FileType.DIRECTORIES,
+    preRoot: true,
+    preDir: { File projectDir -&gt;
+      def projectName = projectDir.name
+      if (excludeDirs.contains(projectName)) {
+        return FileVisitResult.SKIP_SUBTREE
+      }
+
+      File buildScript = new File(projectDir, &quot;${projectName}.gradle&quot;)
+      if (buildScript.exists()) {
+        discoveredProjects[projectName] = projectDir
+        include projectName
+        return FileVisitResult.SKIP_SUBTREE
+      }
+    }
+  )
+}
+
+// Set up the project tree - no need to modify 
+rootProject.name = &quot;niagara&quot; 
+rootProject.children.each { project -&gt; 
+  project.projectDir = discoveredProjects[project.name] 
+  project.buildFileName = &quot;${projectName}.gradle&quot; 
+  assert project.projectDir.isDirectory() 
+  assert project.buildFile.isFile() 
+}
+</code></pre>
+<h3 id="moduleGradle">`<moduleName>-<profile>.gradle`</h3>
+<pre><code class="sunlight-highlight-java">description = &quot;Example Driver Module&quot;
+
+niagaraModule {
+  preferredSymbol = &quot;ecd&quot;
+  runtimeProfile = &quot;rt&quot;
+  moduleName = &quot;envCtrlDriver&quot;
+
+  modulePart {
+    name = &quot;envCtrlDriver-wb&quot;
+    runtimeProfile = &quot;wb&quot;
+  }
+}
+
+dependencies {
+  compile &quot;Tridium:nre:4.0.0&quot;
+  compile &quot;Tridium:baja:4.0.0&quot;
+  compile &quot;Tridium:alarm-rt:4.0.0&quot;
+  compile &quot;Tridium:control-rt:4.0.0&quot;
+  compile &quot;Tridium:driver-rt:4.0.0&quot;
+  compile &quot;Tridium:basicDriver-rt:4.0.0&quot;
+}
+</code></pre>
+<h1 id="externalLibraries">External Library Dependencies</h1>
+<h2 id="externalSetup">Project Setup</h2>
+<p>Modules may depend on 3rd party libraries that implement some desired functionality. These dependencies are configured much like Niagara module dependencies, but are contained in a configuration called <code>uberjar</code>. For example, if a module has a direct dependency on the Apache Velocity library and the baja module, the dependency declaration would look like:</p>
+<pre><code class="sunlight-highlight-java">// Declare compile and test dependencies 
+dependencies { 
+  compile &quot;Tridium:baja:4.0.0&quot; 
+  uberjar &quot;org.apache.velocity:velocity:1.7&quot; 
+}
+</code></pre>
+<p>Libraries compiled with the <code>uberjar</code> configuration will cause the classes of the dependency to be included in the resulting module jar file. This makes it straightforward to distribute modules with external dependencies.</p>
+<p>Note that the string used to identify a particular library follows a specific convention of <code>group:name:version</code>. So in the above example, the group is org.apache.velocity, the name is velocity, and the version is 1.7. This information relates to the Maven information for that library, and it will be verified and downloaded from a central Maven repository. See the <a href="http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html">Gradle documentation on dependency management</a> for more information on external library dependency naming and the central Maven repository.</p>
+<h1 id="updatingFromNiagara">Updating from an Older Niagara Version</h1>
+<h2 id="updatingFromSingleProject">Updating from a single-project Gradle build to a multi-project Gradle build</h2>
+<p>If you are still using the single-project Gradle build generated by the New Module Wizard in Niagara 4.2 and earlier, it&rsquo;s fairly straightforward to update to the latest build environment.</p>
+<p>As with any migration from an older to a newer Niagara, the easiest way to start is with a skeleton project generated by the <a href="local:|module://docUser/doc/aNewModuleWizard.html">New Module Wizard in Workbench</a>. It will default to creating modules in <code>niagara_user_home</code>, typically <code>C:\Users\USERNAME\Niagara4.x\BRAND</code>. For the purposes of migrating modules from prior versions, you may want to use a different folder to avoid confusion. This can be specified in the first page of the New Module Wizard.</p>
+<p>For each module and module part that you want to migrate:</p>
+<ol>
+  <li>Create the <code>moduleName/moduleName-modulePart</code> folder</li>
+  <li>Copy the entire contents of the single-project build to that folder</li>
+  <li>Rename <code>build.gradle</code> to <code>moduleName-modulePart.gradle</code></li>
+  <li>Edit <code>moduleName-modulePart.gradle</code> to remove:
+    <ul>
+      <li>Any lines starting with <code>apply from:</code>; these are now applied automatically</li>
+      <li>The <code>name</code>, <code>project.version</code>, and <code>project.group</code> properties from the <code>ext {}</code> block; these now come from <code>vendor.gradle</code></li>
+      <li>The check for <code>niagara_home</code>:</li>
+    </ul>
+    <pre><code>niagaraHome = System.getenv(&quot;niagara_home&quot;)
+if (niagaraHome == null) {
+  logger.error('niagara_home environment variable not set')
+}
+</code></pre>
+    <p><code>niagara_home</code> is now defined by <code>environment.gradle</code></p>
+  </li>
+  <li>From your project root, run <code>gradlew :moduleName-modulePart:tasks</code> and verify it does not output any errors.</li>
+</ol>
+<p>Repeat this process for all modules you need to migrate.</p>
+<h2 id="updatingNiagaraReleases">Updating to reference a new Niagara release</h2>
+<p>To retarget your project to a new version of Niagara, you must edit the file &ldquo;environment.gradle&rdquo; in you project root folder. Early versions of Niagara incorrectly generated this code with warnings that you should not hand-edit this file; these warnings are incorrect and may be safely ignored.</p>
+<p>To change the version of Niagara edit &ldquo;environment.gradle&rdquo; and change the definitions of <code>niagara_home</code> and, if necessary, <code>niagara_user_home</code>. You need only change <code>niagara_user_home</code> if you are updating to minor versions of Niagara; if you are only updating to an update release, only <code>niagara_home</code> must change.</p>
+<p>For example, to change your project to target 4.6 instead of 4.4, change &ldquo;environment.gradle&rdquo; from this:</p>
+<pre><code class="sunlight-highlight-java">// ...
+gradle.ext.niagara_home = &quot;c:/Niagara/Niagara-4.4.73.24&quot;
+gradle.ext.niagara_user_home = &quot;c:/Users/user/Niagara4.4/brand&quot;
+// ...
+
+</code></pre>
+<p>to this:</p>
+<pre><code class="sunlight-highlight-java">// ...
+gradle.ext.niagara_home = &quot;c:/Niagara/Niagara-4.6.83.20&quot;
+gradle.ext.niagara_user_home = &quot;c:/Users/user/Niagara4.6/brand&quot;
+// ...
+
+</code></pre>
+<h2 id="newFileStructure">Updating to a new Gradle project layout</h2>
+<p>In some minor releases of Niagara, changes are made to the default Gradle project layout that may require a completely new development environment. This most often occurs when a new major version of Gradle is released.</p>
+<p>In order to update your existing environment, you must run the New Module Wizard again, but to a folder with no existing Gradle files from previous Niagara versions. You can create a dummy module with the New Module Wizard and delete it afterwards, leaving you with just the correct project skeleton for Niagara projects. Once you have done this, you can copy or move your existing module folder(s) from the old project structure into the new one.</p>
+
+<script type='text/javascript'>window.niagara.docDevUtil.highlightCode();</script>
+
+<!-- Auto-generated Footer NavBar --><p class="navbar">  <a href="/doc/index.html" class="navbar">Index</a> |  <a href="/doc/lonml.html" class="navbar">Prev</a> |  <a href="/doc/js/buildingJS.html" class="navbar">Next</a></p>
+<!-- Auto-generated copyright note --><p class='copyright'></p>
+</body>
+</html>

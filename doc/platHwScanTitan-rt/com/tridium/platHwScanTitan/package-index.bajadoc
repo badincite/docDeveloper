@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bajadoc version="2.0" createdBy="niagara-baja-doclet-1.0.9" createdAt="08-Mar-2023" createdOn="e57381f4341d">
+<package module="platHwScanTitan" runtimeProfile="rt" name="com.tridium.platHwScanTitan">
+<description/>
+<class packageName="com.tridium.platHwScanTitan" name="BTitanBoard"><description>BTitanBoard represents the built-in and optional&#xa; communication ports for a Titan.</description></class>
+</package>
+</bajadoc>
